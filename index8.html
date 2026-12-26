@@ -1,1310 +1,1004 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="朱森林 · 7年前端工程师个人简历网站 | 14 个项目图文轮播展示">
-<title>朱森林 · 前端工程师 | 个人简历</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* ============================================================
-   Design Tokens — Obsidian & Amber
-   ============================================================ */
-:root {
-  --bg: #0b0a10;
-  --bg-alt: #121018;
-  --surface: rgba(255, 255, 255, .04);
-  --surface-2: rgba(255, 255, 255, .07);
-  --surface-glass: rgba(18, 16, 24, .78);
-  --border: rgba(255, 226, 186, .12);
-  --border-strong: rgba(255, 226, 186, .24);
-  --text: #f6f1ea;
-  --text-soft: #ddd3c7;
-  --muted: #9a8f9e;
-  --accent: #f59e0b;
-  --accent-2: #fb7185;
-  --accent-3: #34d399;
-  --accent-grad: linear-gradient(120deg, #fbbf24 0%, #f59e0b 45%, #fb7185 100%);
-  --shadow-glow: 0 24px 70px -24px rgba(245, 158, 11, .4);
-  --radius: 20px;
-  --nav-h: 74px;
-  --font-display: 'Space Grotesk', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --font-body: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --ease: cubic-bezier(.22, 1, .36, 1);
-}
-[data-theme="light"] {
-  --bg: #faf6f0;
-  --bg-alt: #f2ebdf;
-  --surface: rgba(255, 255, 255, .8);
-  --surface-2: rgba(255, 255, 255, .95);
-  --surface-glass: rgba(255, 251, 245, .82);
-  --border: rgba(69, 42, 20, .12);
-  --border-strong: rgba(69, 42, 20, .24);
-  --text: #221812;
-  --text-soft: #46362c;
-  --muted: #7e6d64;
-  --accent: #c2670a;
-  --accent-2: #e11d48;
-  --accent-3: #059669;
-  --shadow-glow: 0 24px 70px -24px rgba(194, 103, 10, .3);
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 18px); overflow-x: clip; }
-body {
-  background: var(--bg); color: var(--text); font-family: var(--font-body);
-  line-height: 1.75; overflow-x: hidden; -webkit-font-smoothing: antialiased;
-  transition: background .5s var(--ease), color .5s var(--ease);
-}
-::selection { background: rgba(245, 158, 11, .3); color: var(--text); }
-::-webkit-scrollbar { width: 9px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; border: 2px solid var(--bg); }
-::-webkit-scrollbar-thumb:hover { background: var(--accent); }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
-img { display: block; max-width: 100%; }
-svg { display: block; flex-shrink: 0; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="朱森林，7 年经验前端工程师。专注 Vue、跨端产品、可视化与业务体验。">
+  <title>朱森林 — 前端工程师</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f7f2;
+      --surface: #fffefa;
+      --surface-soft: #eff0e8;
+      --ink: #26342b;
+      --text: #58645a;
+      --muted: #7d877d;
+      --line: #dfe2d9;
+      --green: #496d53;
+      --green-dark: #35553e;
+      --green-pale: #dfe8d8;
+      --clay: #b8795b;
+      --clay-pale: #efe0d5;
+      --serif: "Iowan Old Style", "Baskerville", "Songti SC", "STSong", Georgia, serif;
+      --sans: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: "SFMono-Regular", Consolas, monospace;
+      --rail: 258px;
+      --ease: cubic-bezier(.2, .75, .25, 1);
+    }
 
-/* ============================================================
-   Ambient
-   ============================================================ */
-.bg-fixed { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-.bg-grid {
-  position: absolute; inset: -2px;
-  background-image: linear-gradient(to right, var(--border) 1px, transparent 1px),
-                    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 70px 70px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, #000 0%, transparent 80%);
-  opacity: .5;
-}
-.aurora { position: absolute; border-radius: 50%; filter: blur(115px); opacity: .24; animation: drift 22s ease-in-out infinite alternate; }
-[data-theme="light"] .aurora { opacity: .13; }
-.aurora.a1 { width: 620px; height: 620px; background: #f59e0b; top: -220px; right: -120px; }
-.aurora.a2 { width: 560px; height: 560px; background: #fb7185; top: 28%; left: -260px; animation-delay: -7s; }
-.aurora.a3 { width: 520px; height: 520px; background: #fbbf24; bottom: -180px; right: 8%; animation-delay: -13s; }
-@keyframes drift { 0% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(40px,-35px,0) scale(1.12); } 100% { transform: translate3d(-30px,45px,0) scale(.95); } }
-#particles { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; }
-.cursor-glow {
-  position: fixed; width: 460px; height: 460px; border-radius: 50%; pointer-events: none; z-index: 1;
-  background: radial-gradient(circle, rgba(245,158,11,.12), rgba(251,113,133,.05) 45%, transparent 70%);
-  transform: translate(-50%, -50%); will-change: left, top;
-}
-.page { position: relative; z-index: 2; }
-.container { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
-.section { position: relative; padding: 80px 0; }
-.section-alt { background: linear-gradient(180deg, transparent, var(--surface) 18%, var(--surface) 82%, transparent); }
-.section-head { margin-bottom: 54px; }
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
-.eyebrow::before { content: ''; width: 26px; height: 1px; background: var(--accent-grad); }
-.section-title { font-family: var(--font-display); font-size: clamp(30px, 4.2vw, 48px); font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
-.section-title .hl { background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.section-desc { color: var(--muted); margin-top: 12px; max-width: 640px; font-size: 15px; }
-.reveal { opacity: 0; transform: translateY(34px); transition: opacity .85s var(--ease), transform .85s var(--ease); transition-delay: var(--d, 0ms); }
-.reveal.in { opacity: 1; transform: none; }
-.mono { font-family: var(--font-mono); }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 30px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    body::selection { color: var(--ink); background: #e7dcc1; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    img { display: block; max-width: 100%; }
+    .progress { position: fixed; z-index: 60; top: 0; left: 0; height: 2px; width: 0; background: var(--green); }
+    .rail {
+      position: fixed;
+      z-index: 40;
+      inset: 0 auto 0 0;
+      display: flex;
+      width: var(--rail);
+      flex-direction: column;
+      padding: 37px 28px 25px;
+      border-right: 1px solid var(--line);
+      background: rgba(247, 247, 242, .96);
+    }
+    .identity { display: flex; align-items: center; gap: 12px; }
+    .monogram { display: grid; width: 39px; height: 39px; flex: 0 0 auto; place-items: center; border: 1px solid #b9c9b3; border-radius: 50%; color: var(--green-dark); font-family: var(--serif); font-size: 17px; }
+    .identity-name { font-family: var(--serif); font-size: 19px; letter-spacing: .04em; }
+    .identity-role { margin-top: 3px; color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: .08em; }
+    .rail-rule { width: 100%; height: 1px; margin: 28px 0 23px; background: var(--line); }
+    .rail-status { display: flex; align-items: flex-start; gap: 9px; color: var(--text); font-size: 11px; line-height: 1.65; }
+    .rail-status i { position: relative; width: 7px; height: 7px; flex: 0 0 auto; margin-top: 5px; border-radius: 50%; background: #77966c; }
+    .rail-status i::after { position: absolute; inset: -4px; border: 1px solid #77966c; border-radius: inherit; animation: pulse 2s ease-out infinite; content: ""; }
+    .rail-caption { margin: 30px 0 11px; color: #9aa195; font-family: var(--mono); font-size: 9px; letter-spacing: .14em; }
+    .rail-nav { display: grid; gap: 3px; }
+    .rail-nav a { position: relative; display: flex; align-items: center; gap: 11px; padding: 10px 0; color: var(--muted); font-size: 12px; transition: color .2s, padding .2s; }
+    .rail-nav a span { width: 19px; color: #a0a89c; font-family: var(--mono); font-size: 9px; }
+    .rail-nav a::before { position: absolute; top: 50%; left: -28px; width: 2px; height: 0; background: var(--clay); content: ""; transform: translateY(-50%); transition: height .2s; }
+    .rail-nav a:hover, .rail-nav a.active { padding-left: 4px; color: var(--green-dark); }
+    .rail-nav a.active::before { height: 20px; }
+    .rail-bottom { margin-top: auto; }
+    .rail-contact { display: grid; gap: 10px; }
+    .rail-contact a { width: fit-content; color: var(--text); font-size: 11px; transition: color .2s; }
+    .rail-contact a:hover { color: var(--clay); }
+    .rail-links { display: flex; gap: 13px; margin-top: 16px; }
+    .rail-links a { color: var(--muted); font-family: var(--mono); font-size: 9px; }
+    .rail-links a:hover { color: var(--green); }
+    .rail-pdf { display: flex; align-items: center; justify-content: space-between; margin-top: 19px; padding-top: 15px; border-top: 1px solid var(--line); color: var(--green-dark); font-size: 11px; font-weight: 650; }
+    .rail-pdf span { color: var(--clay); font-size: 15px; transition: transform .2s; }
+    .rail-pdf:hover span { transform: translate(3px, -3px); }
+    .page { width: min(1050px, calc(100vw - var(--rail) - 64px)); margin: 0 32px 0 max(calc(var(--rail) + 32px), calc(50vw - 396px)); }
+    .mobile-header, .mobile-nav { display: none; }
+    .section { padding: 94px 0; border-top: 1px solid var(--line); }
+    .kicker { display: flex; align-items: center; gap: 9px; color: var(--green); font-family: var(--mono); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+    .kicker::before { width: 18px; height: 1px; background: currentColor; content: ""; }
+    .section-title { margin: 12px 0 0; font-family: var(--serif); font-size: clamp(39px, 5vw, 57px); font-weight: 500; letter-spacing: -.06em; line-height: 1.05; }
+    .section-intro { max-width: 460px; margin: 12px 0 0; color: var(--text); font-size: 14px; line-height: 1.85; }
 
-/* ============================================================
-   Nav
-   ============================================================ */
-.nav { position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); z-index: 60; display: flex; align-items: center; border-bottom: 1px solid transparent; transition: background .35s, border-color .35s; }
-.nav.scrolled { background: var(--surface-glass); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); border-bottom-color: var(--border); }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.brand { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-display); font-weight: 700; font-size: 17px; }
-.brand-mark { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--accent-grad); color: #1a0f05; font-weight: 800; font-size: 14px; box-shadow: 0 6px 24px -6px rgba(245,158,11,.7); transition: transform .4s var(--ease); }
-.brand:hover .brand-mark { transform: rotate(-8deg) scale(1.06); }
-.brand small { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; color: var(--muted); font-weight: 500; line-height: 1; margin-top: 2px; }
-.nav-links { display: flex; align-items: center; gap: 4px; padding: 5px; border: 1px solid var(--border); border-radius: 99px; background: var(--surface); backdrop-filter: blur(12px); }
-.nav-link { padding: 8px 15px; border-radius: 99px; font-size: 13px; font-weight: 500; color: var(--muted); transition: color .25s, background .25s, box-shadow .25s; }
-.nav-link:hover { color: var(--text); }
-.nav-link.active { color: var(--text); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border-strong); }
-.nav-actions { display: flex; align-items: center; gap: 10px; }
-.icon-btn { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); transition: border-color .25s, color .25s, transform .3s var(--ease); }
-.icon-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-.nav-cta { padding: 10px 18px; border-radius: 99px; font-size: 13px; font-weight: 700; background: var(--accent-grad); color: #1a0f05; box-shadow: 0 8px 26px -10px rgba(245,158,11,.85); transition: transform .3s var(--ease), box-shadow .3s; }
-.nav-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 32px -8px rgba(245,158,11,.95); }
-.nav-toggle { display: none; }
-.progress-bar { position: fixed; top: 0; left: 0; height: 2px; width: 0%; z-index: 80; background: var(--accent-grad); box-shadow: 0 0 12px var(--accent); }
+    .hero { display: grid; min-height: 700px; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 35px; padding: 95px 0 60px; }
+    .hero-overline { margin-bottom: 20px; color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: .12em; }
+    .hero-overline b { color: var(--clay); font-weight: 500; }
+    .hero h1 { margin: 0; font-family: var(--serif); font-size: clamp(58px, 7.7vw, 92px); font-weight: 500; letter-spacing: -.08em; line-height: .99; }
+    .hero h1 em { color: var(--green); font-style: normal; }
+    .hero-lead { max-width: 490px; margin: 21px 0 20px; color: var(--text); font-size: 15px; line-height: 1.95; }
+    .hero-details { display: flex; flex-wrap: wrap; gap: 8px 15px; color: var(--muted); font-size: 11px; }
+    .hero-details span + span::before { margin-right: 15px; color: #bdc3b9; content: "·"; }
+    .hero-cta { display: flex; align-items: center; gap: 19px; margin-top: 25px; }
+    .hero-cta a:first-child { padding: 12px 15px; background: var(--green-dark); color: white; font-size: 11px; transition: background .2s, transform .2s; }
+    .hero-cta a:first-child:hover { transform: translateY(-2px); background: #294733; }
+    .hero-cta a:last-child { color: var(--green-dark); font-size: 11px; }
+    .hero-cta a:last-child:hover { color: var(--clay); }
+    .hero-visual { position: relative; display: grid; min-height: 370px; place-items: center; }
+    .hero-visual::before { position: absolute; width: min(330px, 88%); aspect-ratio: 1; border: 1px solid rgba(73,109,83,.19); border-radius: 50%; background: radial-gradient(circle at 56% 36%, rgba(223,232,216,.9), transparent 38%), radial-gradient(circle at 40% 72%, rgba(239,224,213,.57), transparent 45%); content: ""; }
+    .hero-visual::after { position: absolute; top: 44px; right: 16%; width: 55px; height: 55px; border-radius: 50%; background: var(--clay-pale); box-shadow: 0 0 0 11px rgba(239,224,213,.38); content: ""; }
+    .visual-ring { position: absolute; width: min(385px, 98%); aspect-ratio: 1; border: 1px dashed rgba(73,109,83,.23); border-radius: 50%; transform: rotate(-24deg) scaleY(.73); animation: rotate 48s linear infinite; }
+    .visual-ring::after { position: absolute; top: 50%; left: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--green); content: ""; }
+    .visual-wordmark { position: relative; z-index: 1; display: flex; width: 196px; height: 196px; flex-direction: column; align-items: center; justify-content: center; border: 1px solid rgba(73,109,83,.2); border-radius: 50%; background: rgba(255,254,250,.84); box-shadow: 0 20px 55px rgba(50,67,48,.09); transform: rotate(4deg); transition: transform .4s var(--ease); }
+    .hero-visual:hover .visual-wordmark { transform: rotate(0) scale(1.025); }
+    .visual-wordmark strong { color: var(--green-dark); font-family: var(--serif); font-size: 61px; font-weight: 500; letter-spacing: -.12em; }
+    .visual-wordmark small { margin-top: 6px; color: var(--muted); font-family: var(--mono); font-size: 8px; letter-spacing: .12em; }
+    .visual-tag { position: absolute; z-index: 2; padding: 8px 10px; border: 1px solid var(--line); background: rgba(255,254,250,.92); color: var(--green-dark); font-family: var(--mono); font-size: 9px; box-shadow: 0 8px 20px rgba(50,67,48,.06); }
+    .visual-tag.a { top: 17%; left: 1%; transform: rotate(-5deg); }
+    .visual-tag.b { right: 0; bottom: 17%; color: #a5654a; transform: rotate(4deg); }
+    .hero-note { position: absolute; right: 2px; bottom: 3px; color: var(--muted); font-family: var(--serif); font-size: 12px; font-style: italic; }
+    .hero-note::before { display: inline-block; width: 28px; height: 1px; margin: 0 8px 4px 0; background: var(--clay); content: ""; }
+    .hero-bottom { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 15px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: .08em; }
+    .hero-bottom a { color: var(--green); }
 
-/* ============================================================
-   Buttons & Chips
-   ============================================================ */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 26px; border-radius: 99px; font-size: 14px; font-weight: 600; transition: transform .35s var(--ease), box-shadow .35s, border-color .3s, background .3s; will-change: transform; }
-.btn-primary { background: var(--accent-grad); color: #1a0f05; box-shadow: 0 12px 34px -12px rgba(245,158,11,.9); }
-.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 18px 42px -10px rgba(245,158,11,.95); }
-.btn-ghost { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); }
-.btn-ghost:hover { border-color: var(--accent); background: var(--surface-2); transform: translateY(-3px); }
-.btn svg.arrow { transition: transform .3s var(--ease); }
-.btn:hover svg.arrow { transform: translate(3px, -3px); }
-.chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 7px; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-soft); background: var(--surface); border: 1px solid var(--border); white-space: nowrap; }
-.chip.accent { color: var(--accent); border-color: rgba(245,158,11,.3); background: rgba(245,158,11,.08); }
+    .facts { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 0 12px; padding: 19px 0; border-block: 1px solid var(--line); }
+    .fact { display: flex; align-items: baseline; gap: 10px; padding: 3px 17px; border-right: 1px solid var(--line); }
+    .fact:first-child { padding-left: 0; }
+    .fact:last-child { border: 0; }
+    .fact strong { color: var(--green-dark); font-family: var(--serif); font-size: 30px; font-weight: 500; letter-spacing: -.05em; }
+    .fact span { color: var(--muted); font-size: 10px; }
 
-/* ============================================================
-   Hero
-   ============================================================ */
-.hero { min-height: 100vh; padding: calc(var(--nav-h) + 72px) 0 86px; display: block; position: relative; }
-.hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: center; }
-.status-pill { display: inline-flex; align-items: center; gap: 10px; padding: 7px 15px 7px 11px; border-radius: 99px; border: 1px solid rgba(52,211,153,.3); background: rgba(52,211,153,.09); color: var(--accent-3); font-size: 12.5px; font-weight: 500; margin-bottom: 28px; }
-.pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-3); }
-.pulse::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--accent-3); animation: ping 2s ease-out infinite; }
-@keyframes ping { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(2.1); opacity: 0; } }
-.hero-kicker { font-family: var(--font-mono); font-size: 13px; letter-spacing: .28em; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
-.hero-name { font-family: var(--font-display); font-size: clamp(62px, 9vw, 112px); font-weight: 900; line-height: 1.02; letter-spacing: -.04em; margin-bottom: 12px; }
-.hero-name .grad { background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent; background-size: 200% auto; animation: shimmer 6s linear infinite; }
-@keyframes shimmer { to { background-position: 200% center; } }
-.hero-role { font-size: clamp(19px, 2.4vw, 26px); font-weight: 600; color: var(--text-soft); margin-bottom: 18px; }
-.hero-type { height: 30px; display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 14px; color: var(--accent); margin-bottom: 22px; }
-.hero-type .caret { width: 2px; height: 18px; background: var(--accent); animation: blink 1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-.hero-bio { color: var(--muted); font-size: 15px; max-width: 540px; margin-bottom: 32px; }
-.hero-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 38px; }
-.hero-socials { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; color: var(--muted); font-size: 13px; }
-.hero-socials a { display: inline-flex; align-items: center; gap: 7px; transition: color .25s; }
-.hero-socials a:hover { color: var(--accent); }
-.hero-socials .sep { width: 3px; height: 3px; border-radius: 50%; background: var(--border-strong); }
-.hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.stat { padding: 16px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); backdrop-filter: blur(8px); transition: border-color .3s, transform .3s var(--ease); }
-.stat:hover { border-color: rgba(245,158,11,.45); transform: translateY(-4px); }
-.stat b { display: block; font-family: var(--font-display); font-size: 28px; font-weight: 700; line-height: 1.15; background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.stat span { font-size: 11.5px; color: var(--muted); }
-.hero-visual { position: relative; display: flex; justify-content: center; align-items: center; min-height: 470px; }
-.orbit-ring { position: absolute; border-radius: 50%; border: 1px dashed var(--border-strong); pointer-events: none; }
-.orbit-ring.r1 { width: 410px; height: 410px; animation: spin 46s linear infinite; }
-.orbit-ring.r2 { width: 310px; height: 310px; border-style: solid; border-color: rgba(245,158,11,.15); animation: spin 32s linear infinite reverse; }
-.orbit-ring.r1::after, .orbit-ring.r2::after { content: ''; position: absolute; top: -5px; left: 50%; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 16px var(--accent); }
-.orbit-ring.r2::after { background: var(--accent-2); box-shadow: 0 0 16px var(--accent-2); }
-@keyframes spin { to { transform: rotate(360deg); } }
-.identity-card { position: relative; width: 320px; padding: 30px; border-radius: 26px; background: var(--surface-glass); border: 1px solid var(--border-strong); backdrop-filter: blur(24px); box-shadow: 0 30px 80px -30px rgba(0,0,0,.7), var(--shadow-glow); transform-style: preserve-3d; transition: transform .25s ease-out; }
-.identity-card::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(140deg, rgba(245,158,11,.6), transparent 42%, rgba(251,113,133,.45)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
-.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
-.dots { display: flex; gap: 6px; }
-.dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); }
-.dots i:first-child { background: #fb7185; } .dots i:nth-child(2) { background: #fbbf24; } .dots i:nth-child(3) { background: #34d399; }
-.avatar-wrap { position: relative; width: 132px; height: 132px; margin: 0 auto 20px; }
-.avatar-ring { position: absolute; inset: 0; border-radius: 50%; padding: 3px; background: var(--accent-grad); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spin 14s linear infinite; }
-.avatar-inner { position: absolute; inset: 9px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 30% 25%, rgba(245,158,11,.22), rgba(251,113,133,.12) 55%, var(--bg)); font-family: var(--font-display); font-size: 42px; font-weight: 800; letter-spacing: -.06em; }
-.avatar-inner span { background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.identity-name { text-align: center; font-size: 21px; font-weight: 700; }
-.identity-sub { text-align: center; font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-bottom: 20px; }
-.terminal { border-radius: 12px; padding: 14px; background: rgba(2,6,18,.55); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 11.5px; line-height: 1.85; color: var(--text-soft); }
-[data-theme="light"] .terminal { background: rgba(28,18,12,.92); color: #f5e9dc; }
-.terminal .p { color: var(--accent-3); } .terminal .k { color: var(--accent-2); } .terminal .v { color: #fbbf24; }
-.float-chip { position: absolute; padding: 8px 14px; border-radius: 99px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; background: var(--surface-glass); border: 1px solid var(--border-strong); backdrop-filter: blur(14px); box-shadow: 0 12px 30px -12px rgba(0,0,0,.6); animation: bob 5s ease-in-out infinite; }
-.float-chip.f1 { top: 46px; left: -18px; color: var(--accent); }
-.float-chip.f2 { top: 150px; right: -26px; color: var(--accent-2); animation-delay: -1.5s; }
-.float-chip.f3 { bottom: 62px; left: -32px; color: var(--accent-3); animation-delay: -3s; }
-.float-chip.f4 { bottom: 26px; right: -8px; color: #fbbf24; animation-delay: -4s; }
-@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .work { padding-top: 86px; border-top: 0; }
+    .work-head { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 28px; }
+    .work-head .section-intro { max-width: 380px; }
+    .work-controls { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 5px; }
+    .filter { padding: 7px 10px; border: 1px solid transparent; border-radius: 2px; background: transparent; color: var(--muted); font-size: 10px; transition: background .2s, color .2s; }
+    .filter:hover, .filter.active { background: var(--green-pale); color: var(--green-dark); }
+    .search { display: flex; width: 180px; align-items: center; gap: 7px; padding: 7px 9px; border-bottom: 1px solid #cbd1c7; }
+    .search svg { width: 14px; height: 14px; flex: 0 0 auto; color: var(--muted); }
+    .search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 10px; }
+    .search input::placeholder { color: #929b91; }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 23px; }
+    .project { min-width: 0; }
+    .project[hidden] { display: none; }
+    .project.featured { display: grid; grid-column: 1 / -1; grid-template-columns: 1.08fr .92fr; gap: 30px; align-items: center; margin-bottom: 7px; }
+    .project.featured[hidden] { display: none; }
+    .project-thumb { position: relative; overflow: hidden; aspect-ratio: 1.65; background: #e8e9df; }
+    .project.featured .project-thumb { aspect-ratio: 1.72; }
+    .preview-trigger { position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+    .preview-trigger:focus-visible { outline: 2px solid var(--green-dark); outline-offset: -4px; }
+    .project-thumb img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.83) brightness(1.02); transition: transform .6s var(--ease), filter .35s, opacity .18s ease; }
+    .project-thumb img.carousel-changing { opacity: .35; transform: scale(1.015); }
+    .project:hover .project-thumb img { transform: scale(1.04); filter: saturate(.98) brightness(1.04); }
+    .carousel-control { position: absolute; z-index: 2; top: 50%; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(255,255,255,.75); border-radius: 50%; background: rgba(255,254,250,.88); color: var(--green-dark); box-shadow: 0 3px 12px rgba(38,52,43,.12); transform: translateY(-50%); transition: background .2s, color .2s, transform .2s; }
+    .carousel-control:hover { background: var(--green-dark); color: #fffefa; }
+    .carousel-control:active { transform: translateY(-50%) scale(.94); }
+    .carousel-control.prev { left: 12px; }
+    .carousel-control.next { right: 12px; }
+    .carousel-control svg { width: 15px; height: 15px; }
+    .carousel-dots { position: absolute; z-index: 2; bottom: 12px; left: 50%; display: flex; gap: 6px; padding: 6px 8px; border: 1px solid rgba(255,255,255,.65); border-radius: 99px; background: rgba(255,254,250,.84); transform: translateX(-50%); }
+    .carousel-dot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 99px; background: #b8c2b5; transition: width .25s, background .25s; }
+    .carousel-dot[aria-pressed="true"] { width: 19px; background: var(--green-dark); }
+    .carousel-position { position: absolute; z-index: 2; bottom: 12px; left: 12px; padding: 5px 7px; border: 1px solid rgba(255,255,255,.65); background: rgba(255,254,250,.88); color: var(--ink); font-family: var(--mono); font-size: 9px; }
+    .thumb-index { position: absolute; top: 10px; left: 11px; display: grid; width: 27px; height: 27px; place-items: center; border: 1px solid rgba(255,255,255,.8); border-radius: 50%; background: rgba(255,254,250,.9); color: var(--green-dark); font-family: var(--mono); font-size: 9px; }
+    .thumb-year { position: absolute; right: 10px; bottom: 10px; padding: 5px 7px; background: rgba(255,254,250,.9); color: var(--ink); font-family: var(--mono); font-size: 8px; }
+    .project-info { padding-top: 13px; }
+    .project.featured .project-info { padding: 0; }
+    .project-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
+    .project-kind { color: var(--green); font-size: 9px; font-weight: 750; letter-spacing: .09em; }
+    .project-role { color: var(--muted); font-size: 10px; }
+    .project h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 20px; font-weight: 500; letter-spacing: -.035em; line-height: 1.4; }
+    .project.featured h3 { max-width: 450px; font-size: clamp(25px, 3.2vw, 38px); line-height: 1.2; }
+    .project-description { margin: 0; color: var(--text); font-size: 12px; line-height: 1.8; }
+    .project.featured .project-description { max-width: 450px; font-size: 14px; line-height: 1.9; }
+    .project-features { margin-top: 13px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .project-subhead { margin-bottom: 6px; color: var(--green); font-size: 9px; font-weight: 750; letter-spacing: .08em; }
+    .project-features ul { display: grid; gap: 5px; margin: 0; padding-left: 16px; color: var(--text); font-size: 12px; line-height: 1.7; }
+    .project-features li::marker { color: var(--clay); }
+    .project-resources { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 11px; }
+    .project-resources a { color: var(--green-dark); font-size: 11px; line-height: 1.6; text-decoration: underline; text-decoration-color: #b7c1b2; text-underline-offset: 3px; }
+    .project-resources a:hover { color: var(--clay); text-decoration-color: var(--clay); }
+    .project-foot { display: flex; align-items: end; justify-content: space-between; gap: 10px; margin-top: 13px; }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 5px; }
+    .project-stack span { padding: 4px 6px; border: 1px solid var(--line); color: #6a776a; font-family: var(--mono); font-size: 9px; }
+    .project-detail { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 5px; padding: 7px 0 4px; border-bottom: 1px solid #aebba7; background: transparent; color: var(--green-dark); font-size: 10px; }
+    .project-detail:hover { color: var(--clay); border-color: var(--clay); }
+    .project-detail svg { width: 11px; height: 11px; }
+    .project-count { margin: 24px 0 0; color: var(--muted); font-family: var(--mono); font-size: 9px; text-align: right; }
+    .empty-state { display: none; padding: 35px 0; color: var(--muted); font-family: var(--serif); font-size: 20px; text-align: center; }
+    .empty-state.show { display: block; }
 
-/* ============================================================
-   Marquee
-   ============================================================ */
-.marquee-wrap { overflow: hidden; border-block: 1px solid var(--border); background: var(--surface); padding: 15px 0; }
-.marquee { display: flex; gap: 14px; width: max-content; animation: marquee 38s linear infinite; }
-.marquee:hover { animation-play-state: paused; }
-.marquee span { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; color: var(--muted); padding: 5px 14px; border-radius: 99px; border: 1px solid var(--border); white-space: nowrap; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+    .about { background: var(--surface-soft); }
+    .about-layout { display: grid; grid-template-columns: .76fr 1.24fr; gap: 65px; }
+    .about-sticky { position: sticky; top: 48px; align-self: start; }
+    .about-sticky h2 { margin: 12px 0 20px; font-family: var(--serif); font-size: clamp(40px, 5vw, 58px); font-weight: 500; letter-spacing: -.06em; line-height: 1.04; }
+    .about-sticky h2 em { color: var(--green); font-style: normal; }
+    .about-sticky p { max-width: 320px; margin: 0; color: var(--text); font-size: 13px; line-height: 1.9; }
+    .quote { margin-top: 25px; padding: 13px 0 13px 15px; border-left: 2px solid var(--clay); color: var(--green-dark); font-family: var(--serif); font-size: 17px; font-style: italic; }
+    .skill-list { border-top: 1px solid #d5dad0; }
+    .skill { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 15px 0; border-bottom: 1px solid #d5dad0; }
+    .skill-number { color: var(--clay); font-family: var(--mono); font-size: 9px; }
+    .skill h3 { margin: 0 0 5px; font-size: 12px; font-weight: 700; }
+    .skill p { margin: 0 0 8px; color: var(--text); font-size: 12px; line-height: 1.75; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .skill-tags span { padding: 4px 6px; border: 1px solid rgba(73,109,83,.17); color: var(--green-dark); font-family: var(--mono); font-size: 9px; }
 
-/* ============================================================
-   About
-   ============================================================ */
-.about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: start; }
-.glass-card { border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); padding: 32px; backdrop-filter: blur(10px); transition: border-color .35s, transform .35s var(--ease); }
-.glass-card:hover { border-color: var(--border-strong); }
-.card-title { font-size: 18px; font-weight: 700; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
-.card-title svg { color: var(--accent); }
-.about-text p { color: var(--text-soft); font-size: 15px; margin-bottom: 14px; }
-.about-text p:last-child { margin-bottom: 0; }
-.about-text strong { color: var(--text); }
-.hobby-label { font-size: 12px; color: var(--muted); margin: 24px 0 12px; font-family: var(--font-mono); }
-.hobby-list { display: flex; flex-wrap: wrap; gap: 9px; }
-.hobby { padding: 6px 13px; border-radius: 99px; font-size: 12.5px; color: var(--text-soft); border: 1px solid var(--border); background: var(--surface-2); transition: transform .3s var(--ease), border-color .3s; }
-.hobby:hover { transform: translateY(-3px); border-color: var(--accent); }
-.intent-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 13px 0; border-bottom: 1px dashed var(--border); font-size: 14px; }
-.intent-row:last-child { border-bottom: 0; }
-.intent-row span { color: var(--muted); }
-.intent-row strong { color: var(--text); font-weight: 600; text-align: right; }
-.intent-row strong.hl { color: var(--accent-3); }
-.mini-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.mini-link { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--border); color: var(--text-soft); transition: all .25s; }
-.mini-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .experience-layout { display: grid; grid-template-columns: .7fr 1.3fr; gap: 65px; }
+    .experience-intro { position: sticky; top: 48px; align-self: start; }
+    .experience-intro h2 { margin: 12px 0 17px; font-family: var(--serif); font-size: clamp(40px, 5vw, 58px); font-weight: 500; letter-spacing: -.06em; line-height: 1.05; }
+    .experience-intro p { max-width: 300px; margin: 0; color: var(--text); font-size: 13px; line-height: 1.85; }
+    .experience-years { margin-top: 23px; color: var(--clay); font-family: var(--mono); font-size: 9px; letter-spacing: .1em; }
+    .timeline { position: relative; }
+    .timeline::before { position: absolute; top: 6px; bottom: 6px; left: 4px; width: 1px; background: var(--line); content: ""; }
+    .job { position: relative; padding: 0 0 26px 26px; }
+    .job:last-child { padding-bottom: 0; }
+    .job::before { position: absolute; top: 5px; left: 0; width: 9px; height: 9px; border: 2px solid var(--green); border-radius: 50%; background: var(--bg); content: ""; transition: background .2s, box-shadow .2s; }
+    .job:hover::before { background: var(--green-pale); box-shadow: 0 0 0 4px rgba(73,109,83,.1); }
+    .job-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 14px; }
+    .job h3 { margin: 0; font-size: 14px; font-weight: 700; }
+    .job-date { flex: 0 0 auto; color: var(--green); font-family: var(--mono); font-size: 9px; }
+    .job-role { margin-top: 4px; color: var(--clay); font-size: 10px; }
+    .job p { max-width: 660px; margin: 8px 0; color: var(--text); font-size: 12px; line-height: 1.85; }
+    .job-tech { display: flex; flex-wrap: wrap; gap: 6px; color: var(--muted); font-family: var(--mono); font-size: 9px; }
+    .job-tech span + span::before { margin-right: 6px; color: #b6beb2; content: "/"; }
 
-/* ============================================================
-   Skills
-   ============================================================ */
-.skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.skill-card { position: relative; padding: 24px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); overflow: hidden; transition: transform .4s var(--ease), border-color .35s, box-shadow .35s; }
-.skill-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent-grad); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
-.skill-card:hover { transform: translateY(-6px); border-color: rgba(245,158,11,.4); box-shadow: 0 22px 44px -24px rgba(245,158,11,.45); }
-.skill-card:hover::before { transform: scaleX(1); }
-.skill-idx { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-bottom: 14px; }
-.skill-icon { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; margin-bottom: 14px; background: linear-gradient(135deg, rgba(245,158,11,.14), rgba(251,113,133,.14)); border: 1px solid var(--border); color: var(--accent); }
-.skill-card h3 { font-size: 15.5px; font-weight: 700; margin-bottom: 8px; }
-.skill-card p { font-size: 12.8px; color: var(--muted); line-height: 1.7; }
-.skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 15px; }
-.skill-tags span { font-family: var(--font-mono); font-size: 10.5px; padding: 3px 8px; border-radius: 5px; background: var(--surface-2); color: var(--text-soft); border: 1px solid var(--border); }
+    .education { padding: 70px 0; border-top: 1px solid var(--line); background: rgba(255,254,250,.58); }
+    .education-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+    .education-head h2 { margin: 10px 0 0; font-family: var(--serif); font-size: 42px; font-weight: 500; letter-spacing: -.055em; }
+    .education-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .education-item { display: grid; grid-template-columns: 1fr auto; gap: 7px 15px; padding: 18px; border-top: 1px solid #cfd5ca; }
+    .education-date { grid-column: 1 / -1; color: var(--clay); font-family: var(--mono); font-size: 9px; }
+    .education-item h3 { margin: 0; font-family: var(--serif); font-size: 19px; font-weight: 500; }
+    .education-item p { margin: 0; color: var(--muted); font-size: 10px; }
 
-/* ============================================================
-   Timeline
-   ============================================================ */
-.timeline { position: relative; padding-left: 38px; }
-.timeline-track { position: absolute; left: 9px; top: 6px; bottom: 6px; width: 2px; background: var(--border); border-radius: 2px; }
-.timeline-fill { position: absolute; left: 0; top: 0; width: 100%; height: 0%; background: var(--accent-grad); box-shadow: 0 0 12px rgba(245,158,11,.6); border-radius: 2px; transition: height .2s linear; }
-.tl-item { position: relative; padding-bottom: 30px; }
-.tl-item:last-child { padding-bottom: 0; }
-.tl-dot { position: absolute; left: -38px; top: 22px; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); border: 2px solid var(--border-strong); display: grid; place-items: center; transition: all .35s; }
-.tl-dot::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--border-strong); transition: background .35s; }
-.tl-item:hover .tl-dot { border-color: var(--accent); box-shadow: 0 0 0 6px rgba(245,158,11,.1); transform: scale(1.12); }
-.tl-item:hover .tl-dot::after { background: var(--accent); }
-.tl-card { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); padding: 24px 28px; transition: transform .4s var(--ease), border-color .35s, background .35s; }
-.tl-card:hover { transform: translateX(6px); border-color: rgba(245,158,11,.35); background: var(--surface-2); }
-.tl-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; margin-bottom: 6px; }
-.tl-date { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
-.tl-badge { font-size: 11px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--border); color: var(--muted); }
-.tl-company { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
-.tl-role { font-size: 13px; color: var(--accent-2); font-weight: 500; margin-bottom: 12px; }
-.tl-desc { font-size: 13.8px; color: var(--text-soft); line-height: 1.85; }
-.tl-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .contact { padding: 75px 0 22px; border-top: 1px solid var(--line); }
+    .contact-grid { display: grid; grid-template-columns: 1fr .8fr; align-items: end; gap: 35px; }
+    .contact h2 { margin: 12px 0 0; font-family: var(--serif); font-size: clamp(47px, 6vw, 76px); font-weight: 500; letter-spacing: -.07em; line-height: 1; }
+    .contact h2 em { color: var(--green); font-style: normal; }
+    .contact p { max-width: 450px; margin: 0; color: var(--text); font-size: 15px; line-height: 1.9; }
+    .contact-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 15px; margin-top: 27px; padding: 17px 0; border-block: 1px solid var(--line); }
+    .contact-list, .contact-actions { display: flex; flex-wrap: wrap; gap: 16px; }
+    .contact-list a { color: var(--text); font-size: 11px; }
+    .contact-list a:hover, .contact-actions a:hover { color: var(--clay); }
+    .contact-actions a { color: var(--green-dark); font-size: 11px; }
+    .footer { display: flex; justify-content: space-between; gap: 12px; padding-top: 14px; color: var(--muted); font-family: var(--mono); font-size: 8px; }
+    .footer a { color: var(--green); }
 
-/* ============================================================
-   Projects — 2-image carousel per project
-   ============================================================ */
-.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 34px; }
-.filter-btn { padding: 9px 18px; border-radius: 99px; font-size: 13px; font-weight: 500; color: var(--muted); border: 1px solid var(--border); background: var(--surface); transition: all .3s var(--ease); }
-.filter-btn:hover { color: var(--text); border-color: var(--border-strong); transform: translateY(-2px); }
-.filter-btn.active { color: #1a0f05; background: var(--accent-grad); border-color: transparent; font-weight: 700; box-shadow: 0 8px 24px -10px rgba(245,158,11,.85); }
-.filter-btn em { font-style: normal; font-family: var(--font-mono); font-size: 11px; opacity: .75; margin-left: 4px; }
-.projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-.project-card { border-radius: 20px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); display: flex; flex-direction: column; transition: transform .45s var(--ease), border-color .35s, box-shadow .45s; transform-style: preserve-3d; }
-.project-card:hover { border-color: rgba(245,158,11,.45); box-shadow: 0 30px 70px -32px rgba(0,0,0,.8), 0 0 0 1px rgba(245,158,11,.12); }
-.project-card.hide { display: none; }
-@keyframes cardIn { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+    dialog { width: min(700px, calc(100% - 28px)); max-width: none; max-height: 88vh; padding: 0; overflow: auto; border: 1px solid rgba(73,109,83,.18); background: var(--surface); color: var(--ink); box-shadow: 0 30px 90px rgba(38,52,43,.2); }
+    dialog::backdrop { background: rgba(38,52,43,.28); backdrop-filter: blur(6px); }
+    .modal-image { position: relative; height: 260px; overflow: hidden; background: var(--surface-soft); }
+    .modal-image img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-close { position: absolute; top: 12px; right: 12px; display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid rgba(255,255,255,.8); border-radius: 50%; background: rgba(255,254,250,.94); }
+    .modal-close svg { width: 15px; height: 15px; }
+    .modal-body { padding: 24px 27px 27px; }
+    .modal-kind { color: var(--clay); font-family: var(--mono); font-size: 9px; letter-spacing: .1em; }
+    .modal-body h2 { margin: 7px 0 4px; font-family: var(--serif); font-size: 34px; font-weight: 500; letter-spacing: -.04em; }
+    .modal-meta { color: var(--muted); font-family: var(--mono); font-size: 9px; }
+    .modal-body p { margin: 17px 0; color: var(--text); font-size: 13px; line-height: 1.9; }
+    .modal-subhead { margin: 18px 0 7px; color: var(--green); font-size: 10px; font-weight: 750; letter-spacing: .08em; }
+    .modal-features { display: grid; gap: 6px; margin: 0 0 17px; padding-left: 18px; color: var(--text); font-size: 12px; line-height: 1.75; }
+    .modal-features li::marker { color: var(--clay); }
+    .modal-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .modal-tags span { padding: 5px 7px; border: 1px solid var(--line); color: var(--green); font-family: var(--mono); font-size: 9px; }
+    .modal-resources { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+    .modal-resources a { color: var(--green-dark); font-size: 11px; text-decoration: underline; text-decoration-color: #b7c1b2; text-underline-offset: 3px; }
+    .modal-resources a:hover { color: var(--clay); text-decoration-color: var(--clay); }
+    .modal-link { color: var(--green); font-size: 10px; font-weight: 700; }
+    .modal-link:hover { color: var(--clay); }
+    dialog.image-preview { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; overflow: hidden; border: 0; background: transparent; color: white; }
+    dialog.image-preview::backdrop { background: rgba(15,20,16,.94); backdrop-filter: blur(5px); }
+    .image-preview-stage { display: grid; width: 100%; height: 100%; place-items: center; padding: 56px 24px 24px; }
+    .image-preview-stage img { display: block; max-width: calc(100vw - 48px); max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); width: auto; height: auto; object-fit: contain; box-shadow: 0 24px 80px rgba(0,0,0,.32); }
+    .image-preview-close { position: absolute; z-index: 1; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(255,255,255,.12); color: white; cursor: pointer; transition: background .2s, transform .2s; }
+    .image-preview-close:hover { background: rgba(255,255,255,.24); transform: rotate(90deg); }
+    .image-preview-close svg { width: 18px; height: 18px; }
+    .back-top { position: fixed; z-index: 25; right: 20px; bottom: 18px; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--green); opacity: 0; pointer-events: none; transform: translateY(8px); transition: all .2s; }
+    .back-top.show { opacity: 1; pointer-events: auto; transform: none; }
+    .back-top:hover { border-color: var(--green); background: var(--green-dark); color: white; }
+    .back-top svg { width: 14px; height: 14px; }
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s var(--ease); }
+    .reveal.visible { opacity: 1; transform: none; }
+    @keyframes pulse { 0% { transform: scale(.65); opacity: .8; } 100% { transform: scale(1.8); opacity: 0; } }
+    @keyframes rotate { to { transform: rotate(336deg) scaleY(.73); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
 
-/* Carousel */
-.carousel { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #17131d; user-select: none; touch-action: pan-y; }
-.c-track { position: absolute; inset: 0; }
-.slide { position: absolute; inset: 0; opacity: 0; transition: opacity .6s var(--ease), transform .9s var(--ease); transform: scale(1.03); pointer-events: none; }
-.slide.active { opacity: 1; transform: scale(1); pointer-events: auto; }
-.slide-bg { position: absolute; inset: -12%; width: 124%; height: 124%; object-fit: cover; filter: blur(26px) brightness(.35) saturate(1.2); }
-[data-theme="light"] .slide-bg { filter: blur(26px) brightness(.6) saturate(1.1); }
-.slide-img { position: relative; width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; transition: transform .5s var(--ease); }
-.carousel:hover .slide.active .slide-img { transform: scale(1.025); }
-.c-num { position: absolute; top: 14px; left: 14px; z-index: 4; font-family: var(--font-mono); font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 8px; background: rgba(11,10,16,.75); backdrop-filter: blur(8px); color: var(--accent); border: 1px solid rgba(245,158,11,.35); }
-.c-cat { position: absolute; top: 14px; right: 14px; z-index: 4; font-size: 11.5px; padding: 5px 11px; border-radius: 99px; background: rgba(11,10,16,.75); backdrop-filter: blur(8px); color: #f6f1ea; border: 1px solid rgba(255,255,255,.18); }
-.c-arrow { position: absolute; top: 50%; z-index: 5; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(11,10,16,.62); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.18); color: #fff; opacity: 0; transition: opacity .3s, background .3s, transform .3s var(--ease); }
-.c-arrow.prev { left: 12px; transform: translate(-6px, -50%); }
-.c-arrow.next { right: 12px; transform: translate(6px, -50%); }
-.carousel:hover .c-arrow, .carousel:focus-within .c-arrow { opacity: 1; transform: translate(0, -50%); }
-.c-arrow:hover { background: var(--accent); color: #1a0f05; border-color: var(--accent); }
-.c-dots { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 5; display: flex; gap: 7px; }
-.c-dot { width: 8px; height: 8px; border-radius: 99px; background: rgba(255,255,255,.45); transition: width .35s var(--ease), background .35s; }
-.c-dot.active { width: 24px; background: var(--accent); }
-.c-expand { position: absolute; bottom: 12px; right: 12px; z-index: 5; display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 99px; font-size: 11px; font-weight: 600; background: rgba(11,10,16,.7); backdrop-filter: blur(8px); border: 1px solid rgba(245,158,11,.35); color: #f6f1ea; opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s var(--ease); }
-.carousel:hover .c-expand, .carousel:focus-within .c-expand { opacity: 1; transform: none; }
-.c-expand:hover { background: var(--accent); color: #1a0f05; }
-.c-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.12); z-index: 5; }
-.c-progress i { display: block; height: 100%; width: 0%; background: var(--accent-grad); }
-@keyframes cFill { from { width: 0%; } to { width: 100%; } }
-
-.p-body { padding: 24px 26px 26px; display: flex; flex-direction: column; flex: 1; }
-.p-meta { display: flex; flex-wrap: wrap; gap: 10px; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); margin-bottom: 9px; }
-.p-meta .date { color: var(--accent); }
-.p-title { font-size: 19px; font-weight: 700; line-height: 1.4; margin-bottom: 10px; }
-.p-desc { font-size: 13.5px; color: var(--text-soft); line-height: 1.8; margin-bottom: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.p-highlights { list-style: none; margin-bottom: 16px; display: flex; flex-direction: column; gap: 6px; }
-.p-highlights li { position: relative; padding-left: 16px; font-size: 12.5px; color: var(--muted); line-height: 1.65; }
-.p-highlights li::before { content: ''; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent-2); }
-.p-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; margin-bottom: 16px; }
-.p-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px dashed var(--border); font-size: 12px; }
-.p-link { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); font-weight: 500; transition: gap .25s, color .25s; }
-.p-link:hover { gap: 9px; color: var(--accent-2); }
-.p-slide-label { margin-left: auto; color: var(--muted); font-family: var(--font-mono); font-size: 11px; }
-
-/* ============================================================
-   Fullscreen Lightbox Carousel
-   ============================================================ */
-.lightbox { position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; background: rgba(5, 4, 8, .96); backdrop-filter: blur(18px); opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
-.lightbox.open { opacity: 1; visibility: visible; }
-.lb-top { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px; border-bottom: 1px solid rgba(255,255,255,.1); color: #f6f1ea; }
-.lb-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 10px; min-width: 0; }
-.lb-title small { font-family: var(--font-mono); font-size: 11px; color: #fbbf24; white-space: nowrap; }
-.lb-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lb-tools { display: flex; align-items: center; gap: 10px; }
-.lb-counter { font-family: var(--font-mono); font-size: 12px; color: #a8a0ad; white-space: nowrap; }
-.lb-btn { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07); color: #fff; transition: background .25s, border-color .25s, transform .3s var(--ease); }
-.lb-btn:hover { background: var(--accent); border-color: var(--accent); color: #1a0f05; transform: translateY(-2px); }
-.lb-btn.wide { width: auto; padding: 0 14px; gap: 7px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; }
-.lb-stage { flex: 1 1 auto; position: relative; display: flex; align-items: center; justify-content: center; overflow: auto; padding: 28px 84px; touch-action: pan-y; }
-.lb-stage.zoomed { justify-content: flex-start; align-items: flex-start; }
-.lb-img { display: block; max-width: min(92vw, 1600px); max-height: calc(100vh - 180px); width: auto; height: auto; object-fit: contain; border-radius: 10px; box-shadow: 0 30px 90px -20px rgba(0,0,0,.9); transition: opacity .3s, transform .3s var(--ease); }
-.lb-img.swapping { opacity: 0; transform: scale(.97); }
-.lb-stage.zoomed .lb-img { max-width: none; max-height: none; cursor: zoom-out; }
-.lb-nav { position: absolute; top: 50%; z-index: 3; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.12); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.22); color: #fff; transform: translateY(-50%); transition: background .25s, transform .3s var(--ease), color .25s; }
-.lb-nav:hover { background: var(--accent); color: #1a0f05; border-color: var(--accent); }
-.lb-nav.prev { left: 20px; } .lb-nav.next { right: 20px; }
-.lb-nav.prev:hover { transform: translate(-4px, -50%); } .lb-nav.next:hover { transform: translate(4px, -50%); }
-.lb-bottom { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 20px 18px; border-top: 1px solid rgba(255,255,255,.1); color: #c4bbc7; font-size: 12.5px; }
-.lb-dots { display: flex; gap: 8px; }
-.lb-dot { width: 10px; height: 10px; border-radius: 99px; background: rgba(255,255,255,.3); transition: width .35s var(--ease), background .35s; }
-.lb-dot.active { width: 30px; background: var(--accent); }
-.lb-hint { font-family: var(--font-mono); font-size: 10.5px; color: #756c7a; }
-
-/* ============================================================
-   Education / Contact / Footer
-   ============================================================ */
-.edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-.edu-card { display: flex; gap: 20px; align-items: flex-start; padding: 28px; border-radius: 18px; border: 1px solid var(--border); background: var(--surface); transition: transform .4s var(--ease), border-color .3s; }
-.edu-card:hover { transform: translateY(-5px); border-color: rgba(245,158,11,.4); }
-.edu-icon { width: 48px; height: 48px; border-radius: 13px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(245,158,11,.16), rgba(251,113,133,.16)); color: var(--accent); border: 1px solid var(--border); }
-.edu-date { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
-.edu-school { font-size: 18px; font-weight: 700; margin: 4px 0; }
-.edu-major { font-size: 13.5px; color: var(--muted); }
-.contact-box { position: relative; overflow: hidden; border-radius: 28px; padding: 64px 48px; text-align: center; border: 1px solid var(--border-strong); background: var(--surface-glass); backdrop-filter: blur(18px); }
-.contact-box::before { content: ''; position: absolute; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(245,158,11,.2), transparent 70%); top: -280px; left: 50%; transform: translateX(-50%); pointer-events: none; }
-.contact-box h2 { font-family: var(--font-display); font-size: clamp(30px, 4vw, 46px); margin-bottom: 12px; position: relative; }
-.contact-box h2 span { background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.contact-box > p { color: var(--muted); margin-bottom: 36px; position: relative; }
-.contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 32px; position: relative; }
-.contact-item { display: flex; align-items: center; gap: 14px; text-align: left; padding: 18px 20px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); transition: border-color .3s, transform .3s var(--ease); cursor: pointer; }
-.contact-item:hover { border-color: var(--accent); transform: translateY(-4px); }
-.contact-item .ico { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: rgba(245,158,11,.12); color: var(--accent); }
-.contact-item small { display: block; font-size: 11px; color: var(--muted); font-family: var(--font-mono); }
-.contact-item b { display: block; font-size: 13.5px; font-weight: 600; word-break: break-all; }
-.copy-hint { margin-left: auto; color: var(--muted); opacity: .6; }
-.contact-item:hover .copy-hint { opacity: 1; color: var(--accent); }
-.contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; position: relative; }
-footer { padding: 32px 0 40px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 12.5px; }
-footer .mono { color: var(--accent); }
-.to-top { position: fixed; right: 24px; bottom: 24px; z-index: 70; width: 46px; height: 46px; border-radius: 50%; background: var(--surface-glass); border: 1px solid var(--border-strong); backdrop-filter: blur(12px); display: grid; place-items: center; color: var(--text); opacity: 0; pointer-events: none; transform: translateY(16px); transition: opacity .35s, transform .35s var(--ease), border-color .3s, color .3s; }
-.to-top.show { opacity: 1; pointer-events: auto; transform: none; }
-.to-top:hover { border-color: var(--accent); color: var(--accent); }
-.toast { position: fixed; left: 50%; bottom: 30px; z-index: 150; transform: translate(-50%, 24px); opacity: 0; padding: 11px 22px; border-radius: 99px; font-size: 13px; font-weight: 500; background: var(--bg-alt); border: 1px solid var(--accent); color: var(--text); box-shadow: 0 16px 40px -12px rgba(0,0,0,.6); pointer-events: none; transition: opacity .35s, transform .35s var(--ease); }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-/* ============================================================
-   Responsive
-   ============================================================ */
-@media (max-width: 1024px) {
-  .hero-grid { grid-template-columns: 1fr; gap: 48px; }
-  .hero-visual { min-height: 420px; }
-  .skills-grid { grid-template-columns: repeat(2, 1fr); }
-  .about-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 760px) {
-  .container { width: min(100% - 32px, 1200px); }
-  .section { padding: 84px 0; }
-  .nav-links { display: none; position: fixed; top: var(--nav-h); left: 16px; right: 16px; flex-direction: column; align-items: stretch; padding: 12px; border-radius: 18px; background: var(--surface-glass); backdrop-filter: blur(20px); box-shadow: 0 24px 60px -20px rgba(0,0,0,.7); }
-  .nav-links.open { display: flex; }
-  .nav-link { text-align: center; padding: 12px; }
-  .nav-toggle { display: grid; }
-  .nav-cta { display: none; }
-  .cursor-glow { display: none; }
-  .hero { padding-top: calc(var(--nav-h) + 40px); }
-  .hero-stats { grid-template-columns: repeat(2, 1fr); }
-  .hero-visual { min-height: 380px; }
-  .identity-card { width: 280px; padding: 24px; }
-  .orbit-ring.r1 { width: 340px; height: 340px; }
-  .projects-grid, .edu-grid, .contact-cards { grid-template-columns: 1fr; }
-  .c-arrow { opacity: .9; }
-  .c-expand { opacity: 1; transform: none; }
-  .contact-box { padding: 44px 22px; }
-  .lb-stage { padding: 14px 12px; }
-  .lb-nav { width: 42px; height: 42px; }
-  .lb-nav.prev { left: 8px; } .lb-nav.next { right: 8px; }
-  .lb-title small { display: none; }
-  .tl-card, .glass-card { padding: 20px; }
-}
-@media (max-width: 420px) {
-  .skills-grid { grid-template-columns: 1fr; }
-  .float-chip { display: none; }
-  .hero-name { font-size: 58px; }
-  .lb-btn.wide span { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  .reveal { opacity: 1; transform: none; }
-}
-</style>
+    @media (max-width: 1100px) {
+      :root { --rail: 220px; }
+      .rail { padding-inline: 23px; }
+      .rail-nav a::before { left: -23px; }
+      .page { width: calc(100% - var(--rail) - 64px); margin-left: calc(var(--rail) + 32px); }
+      .hero { grid-template-columns: 1.1fr .9fr; gap: 15px; }
+      .about-layout, .experience-layout { gap: 38px; }
+    }
+    @media (max-width: 820px) {
+      :root { --rail: 0px; }
+      .rail { display: none; }
+      .page { width: min(100% - 52px, 720px); margin-inline: auto; }
+      .mobile-header { position: fixed; z-index: 45; inset: 0 0 auto; display: flex; height: var(--nav-h); align-items: center; justify-content: space-between; padding-inline: 24px; border-bottom: 1px solid var(--line); background: rgba(247,247,242,.94); backdrop-filter: blur(14px); }
+      .mobile-brand { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 700; }
+      .mobile-brand-mark { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: var(--green-dark); color: #fffefa; font-family: var(--serif); }
+      .mobile-menu { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; }
+      .mobile-menu svg { width: 15px; height: 15px; }
+      .mobile-nav { position: fixed; z-index: 44; top: var(--nav-h); right: 18px; left: 18px; display: none; padding: 8px 15px; border: 1px solid var(--line); background: var(--bg); box-shadow: 0 15px 35px rgba(38,52,43,.12); }
+      .mobile-nav.open { display: grid; }
+      .mobile-nav a { padding: 12px 2px; border-bottom: 1px solid var(--line); color: var(--text); font-size: 12px; }
+      .mobile-nav a:last-child { border-bottom: 0; }
+      .hero { min-height: 0; padding: 115px 0 58px; }
+      .hero h1 { font-size: clamp(62px, 10vw, 88px); }
+      .hero-visual { min-height: 310px; }
+      .facts { margin-bottom: 0; }
+      .about-layout, .experience-layout { grid-template-columns: .75fr 1.25fr; gap: 27px; }
+      .about-sticky, .experience-intro { position: static; }
+      .project.featured { gap: 20px; }
+    }
+    @media (max-width: 600px) {
+      :root { --nav-h: 62px; }
+      .wrap { width: calc(100% - 38px); }
+      .mobile-header { padding-inline: 19px; }
+      .mobile-nav { right: 14px; left: 14px; }
+      .page { width: calc(100% - 38px); }
+      .hero { grid-template-columns: 1fr; gap: 5px; padding: 98px 0 44px; }
+      .hero h1 { font-size: clamp(61px, 16vw, 87px); }
+      .hero-lead { font-size: 14px; }
+      .hero-visual { min-height: 285px; margin-top: 9px; }
+      .visual-wordmark { width: 164px; height: 164px; }
+      .visual-wordmark strong { font-size: 51px; }
+      .visual-ring { width: 325px; }
+      .hero-note { bottom: 0; font-size: 10px; }
+      .hero-bottom { font-size: 7px; }
+      .facts { grid-template-columns: repeat(2, 1fr); padding: 8px 0; }
+      .fact { padding: 9px 10px; }
+      .fact:nth-child(2) { border-right: 0; }
+      .fact:nth-child(3) { padding-left: 0; }
+      .fact strong { font-size: 26px; }
+      .fact span { font-size: 9px; }
+      .section { padding: 72px 0; }
+      .section-head, .work-head { align-items: start; flex-direction: column; gap: 12px; }
+      .section-title { font-size: 44px; }
+      .section-intro { font-size: 13px; }
+      .work { padding-top: 69px; }
+      .work-controls { align-items: stretch; flex-direction: column; gap: 9px; }
+      .filters { flex-wrap: nowrap; margin-right: -19px; padding: 0 19px 6px 0; overflow-x: auto; scrollbar-width: none; }
+      .filters::-webkit-scrollbar { display: none; }
+      .filter { flex: 0 0 auto; }
+      .search { width: 100%; }
+      .projects-grid { grid-template-columns: 1fr; gap: 24px; }
+      .project.featured { grid-column: auto; grid-template-columns: 1fr; gap: 0; }
+      .project.featured .project-thumb { aspect-ratio: 1.55; }
+      .project.featured .project-info { padding-top: 13px; }
+      .project.featured h3 { font-size: 26px; }
+      .project.featured .project-description { font-size: 12px; }
+      .project h3 { font-size: 19px; }
+      .project-description { font-size: 12px; }
+      .project-features ul { font-size: 12px; }
+      .project-foot { align-items: start; flex-direction: column; }
+      .about-layout, .experience-layout { grid-template-columns: 1fr; gap: 25px; }
+      .about-sticky h2, .experience-intro h2 { font-size: 46px; }
+      .about-sticky p, .experience-intro p { font-size: 13px; }
+      .experience-years { margin-top: 15px; }
+      .job-top { align-items: start; flex-direction: column; gap: 4px; }
+      .job p { font-size: 10px; }
+      .education { padding: 57px 0; }
+      .education-head { align-items: start; flex-direction: column; gap: 8px; }
+      .education-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 17px; }
+      .contact h2 { font-size: clamp(50px, 13vw, 70px); }
+      .contact p { font-size: 14px; }
+      .contact-line { align-items: start; flex-direction: column; }
+      .contact-list { flex-direction: column; gap: 10px; }
+      .footer { flex-direction: column; gap: 7px; }
+      .modal-image { height: 180px; }
+      .modal-body { padding: 20px; }
+    }
+  </style>
 </head>
 <body>
-
-<div class="bg-fixed" aria-hidden="true">
-  <div class="bg-grid"></div>
-  <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
-  <canvas id="particles"></canvas>
-</div>
-<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-<div class="progress-bar" id="progressBar"></div>
-
-<div class="page">
-  <!-- Nav -->
-  <nav class="nav" id="nav">
-    <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="朱森林 首页">
-        <span class="brand-mark">ZS</span>
-        <span>朱森林<small>FRONT-END ENGINEER</small></span>
-      </a>
-      <div class="nav-links" id="navLinks">
-        <a class="nav-link" href="#about">关于我</a>
-        <a class="nav-link" href="#skills">技能矩阵</a>
-        <a class="nav-link" href="#education">教育背景</a>
-        <a class="nav-link" href="#experience">工作经历</a>
-        <a class="nav-link" href="#projects">项目经历</a>
-        <a class="nav-link" href="#contact">联系我</a>
-      </div>
-      <div class="nav-actions">
-        <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换明暗主题">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path id="themeIcon" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-        <a class="nav-cta" href="assets/朱森林-7年前端工程师-17688978848-社招-副本.pdf" download>下载简历</a>
-        <button class="icon-btn nav-toggle" id="navToggle" aria-label="展开菜单">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <aside class="rail" aria-label="个人信息与页面导航">
+    <a class="identity" href="#home">
+      <span class="monogram">朱</span>
+      <span><span class="identity-name">朱森林</span><small class="identity-role">FRONT-END ENGINEER</small></span>
+    </a>
+    <div class="rail-rule"></div>
+    <div class="rail-status"><i aria-hidden="true"></i><span>正在寻找新的机会<br>深圳 · 一周内到岗</span></div>
+    <div class="rail-caption">ON THIS PAGE</div>
+    <nav class="rail-nav" aria-label="页面导航">
+      <a href="#projects"><span>01</span>项目作品</a>
+      <a href="#about"><span>02</span>个人技能</a>
+      <a href="#experience"><span>03</span>工作经历</a>
+      <a href="#education"><span>04</span>教育背景</a>
+      <a href="#contact"><span>05</span>联系我</a>
+    </nav>
+    <div class="rail-bottom">
+      <div class="rail-contact"><a href="mailto:429461542@qq.com">429461542@qq.com</a><a href="tel:+8617688978848">176 8897 8848</a></div>
+      <div class="rail-links"><a href="https://github.com/zhumumu1992" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="https://juejin.cn/user/4265760846784920" target="_blank" rel="noopener noreferrer">JUEJIN ↗</a></div>
+      <a class="rail-pdf" href="assets/朱森林-7年前端工程师-17688978848-社招.pdf" download>下载 PDF 简历 <span>↗</span></a>
     </div>
+  </aside>
+
+  <header class="mobile-header">
+    <a class="mobile-brand" href="#home"><span class="mobile-brand-mark">朱</span>朱森林 · 前端工程师</a>
+    <button class="mobile-menu" id="mobileMenuButton" aria-label="展开导航" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航">
+    <a href="#projects">项目作品</a><a href="#about">个人技能</a><a href="#experience">工作经历</a><a href="#education">教育背景</a><a href="#contact">联系我</a>
   </nav>
 
-  <!-- Hero -->
-  <header class="hero" id="top">
-    <div class="container hero-grid">
-      <div class="reveal">
-        <div class="status-pill"><span class="pulse"></span> 离职找工作 · 1 周内到岗 · 广东深圳</div>
-        <div class="hero-kicker">ZHU SENLIN / PORTFOLIO 2026</div>
-        <h1 class="hero-name">朱<span class="grad">森林</span></h1>
-        <div class="hero-role">7 年前端工程师 · 一个处女座偏执狂前端码农</div>
-        <div class="hero-type"><span>&gt;</span> <span id="typewriter"></span><span class="caret"></span></div>
-        <p class="hero-bio">专注 Vue 生态与工程化实践，从 0 到 1 交付过 14+ 生产项目；热爱代码洁癖、技术方案沉淀与每一次从无到有的成就感。</p>
-        <div class="hero-btns">
-          <a href="#projects" class="btn btn-primary magnetic">浏览项目经历 <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a href="#contact" class="btn btn-ghost magnetic">联系我 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v16H4zM22 6l-10 7L2 6"/></svg></a>
-        </div>
-        <div class="hero-socials">
-          <span>17688978848</span><i class="sep"></i>
-          <a href="mailto:429461542@qq.com">429461542@qq.com</a><i class="sep"></i>
-          <a href="https://zhumumu92.github.io/zhumumu92" target="_blank" rel="noopener">GitHub Pages ↗</a><i class="sep"></i>
-          <a href="https://juejin.cn/user/4265760846784920" target="_blank" rel="noopener">掘金博客 ↗</a>
-        </div>
+  <main class="page">
+    <section class="hero" id="home">
+      <div class="hero-copy reveal">
+        <div class="hero-overline"><b>PERSONAL PORTFOLIO</b> &nbsp;·&nbsp; SHENZHEN, CHINA</div>
+        <h1>你好，我是<br><em>朱森林。</em></h1>
+        <p class="hero-lead">7 年前端开发经验。喜欢把复杂的业务问题理清楚，再用清晰、稳定、好用的界面把它解决。</p>
+        <div class="hero-details"><span>前端工程师</span><span>Vue 生态</span><span>跨端与可视化</span></div>
+        <div class="hero-cta"><a href="#projects">浏览精选项目 ↓</a><a href="mailto:429461542@qq.com">和我聊聊 ↗</a></div>
       </div>
-      <div class="hero-visual reveal" style="--d:160ms">
-        <div class="orbit-ring r1"></div><div class="orbit-ring r2"></div>
-        <span class="float-chip f1">Vue3 / Pinia</span>
-        <span class="float-chip f2">Nuxt SSR</span>
-        <span class="float-chip f3">MiniProgram</span>
-        <span class="float-chip f4">ECharts · Mapbox</span>
-        <div class="identity-card" id="identityCard">
-          <div class="card-top"><span>profile.json</span><span class="dots"><i></i><i></i><i></i></span></div>
-          <div class="avatar-wrap"><div class="avatar-ring"></div><div class="avatar-inner"><span>ZS</span></div></div>
-          <div class="identity-name">朱森林</div>
-          <div class="identity-sub">34 YEARS · 7 YRS EXPERIENCE</div>
-          <div class="terminal">
-            <div><span class="p">$</span> whoami</div>
-            <div>→ <span class="k">role</span>: <span class="v">Front-End Engineer</span></div>
-            <div>→ <span class="k">stack</span>: <span class="v">Vue · TS · SSR</span></div>
-            <div>→ <span class="k">focus</span>: <span class="v">Quality &amp; Craft</span></div>
-            <div><span class="p">$</span> <span class="caret" style="display:inline-block;vertical-align:-2px"></span></div>
-          </div>
-        </div>
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="visual-ring"></div>
+        <div class="visual-wordmark"><strong>ZS</strong><small>BUILD WITH CARE</small></div>
+        <span class="visual-tag a">Vue · TypeScript · SSR</span>
+        <span class="visual-tag b">FRONT-END / 07 YEARS</span>
       </div>
-    </div>
-    <div class="container hero-stats reveal" style="--d:300ms;margin-top:36px">
-      <div class="stat"><b data-count="7">0</b><span>年前端开发经验</span></div>
-      <div class="stat"><b data-count="14">0</b><span>个代表项目 · 28 张实录</span></div>
-      <div class="stat"><b data-count="6">0</b><span>段工作经历</span></div>
-      <div class="stat"><b data-count="8">0</b><span>项核心技能领域</span></div>
-    </div>
-  </header>
+      <div class="hero-note">Thoughtful by design</div>
+      <div class="hero-bottom"><span>产品理解 · 工程实现 · 持续打磨</span><span>2017 — 2026</span></div>
+    </section>
 
-  <div class="marquee-wrap" aria-hidden="true"><div class="marquee" id="marquee"></div></div>
+    <div class="facts reveal" aria-label="职业概况">
+      <div class="fact"><strong>7+</strong><span>年前端经验</span></div>
+      <div class="fact"><strong>14</strong><span>个项目经历</span></div>
+      <div class="fact"><strong>6</strong><span>段职业经历</span></div>
+      <div class="fact"><strong>8</strong><span>项技能方向</span></div>
+    </div>
 
-  <!-- About -->
-  <section class="section section-alt" id="about">
-    <div class="container">
-      <div class="section-head reveal"><div class="eyebrow">01 / About Me</div><h2 class="section-title">关于<span class="hl">我</span></h2><p class="section-desc">代码洁癖、乐于分享、抗压自驱，把每一个细节都当作作品来打磨。</p></div>
-      <div class="about-grid">
-        <div class="glass-card about-text reveal">
-          <h3 class="card-title"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> 个人评价</h3>
-          <p>本人处女座，一个在前端路上不断探索的偏执狂，一个简单真诚并乐于分享快乐的前端码农。</p>
-          <p><strong>代码洁癖</strong>，喜欢写注释，热爱良好的技术氛围，编写并分享项目技术方案文档；内心强大、抗压能力强，可接受加班。</p>
-          <p>能承受得住压力、耐得住寂寞，遇到问题不抱怨而是用行动去解决，<strong>享受每一份从无到有的成就感</strong>；具备良好的分析解决问题能力，重视事物本质。</p>
-          <p>责任心强，对项目认真负责，具备良好的团队协作和沟通能力；具备较强的自我管理能力和自驱力，充满浓厚的好奇探索精神，能够自律坚持学习新技术并落地到生产项目中。</p>
-          <div class="hobby-label">// 业余爱好</div>
-          <div class="hobby-list">
-            <span class="hobby">🎧 网易云音乐</span><span class="hobby">🎬 电影</span><span class="hobby">📰 36氪</span>
-            <span class="hobby">💻 学习技术</span><span class="hobby">📈 投资理财</span>
-            <span class="hobby">🚴 骑行</span><span class="hobby">⛰️ 爬山</span><span class="hobby">🌊 看海</span><span class="hobby">🏍️ 摩旅</span>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:20px">
-          <div class="glass-card reveal" style="--d:120ms">
-            <h3 class="card-title"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> 求职意向</h3>
-            <div class="intent-list">
-              <div class="intent-row"><span>目标岗位</span><strong>前端工程师</strong></div>
-              <div class="intent-row"><span>工作地点</span><strong>广东 · 深圳</strong></div>
-              <div class="intent-row"><span>期望薪资</span><strong>10 - 13 千 / 月</strong></div>
-              <div class="intent-row"><span>当前状态</span><strong class="hl">离职找工作 · 1 周内到岗</strong></div>
-            </div>
-            <div class="mini-links">
-              <a class="mini-link" href="https://zhumumu92.github.io/zhumumu92" target="_blank" rel="noopener">🌐 GitHub 个人网站 ↗</a>
-              <a class="mini-link" href="https://juejin.cn/user/4265760846784920" target="_blank" rel="noopener">✍️ 掘金个人博客 ↗</a>
-            </div>
-          </div>
-          <div class="glass-card reveal" style="--d:200ms">
-            <h3 class="card-title"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> 一句话总结</h3>
-            <p style="font-size:14px;color:var(--text-soft)">「充分拥抱跟进 AI Agent 新时代，并赋能自身快速学习新技术，提高技术广度。」用工程化思维与极致细节，交付稳定、好用、耐看的产品体验。</p>
-          </div>
-        </div>
+    <section class="section work" id="projects">
+      <div class="work-head reveal">
+        <div><div class="kicker">01 / Selected work</div><h2 class="section-title">项目作品</h2></div>
+        <p class="section-intro">从海外浏览器与 HR SaaS，到小程序和房产数据产品。以下是 14 个参与交付的项目。</p>
       </div>
-    </div>
-  </section>
-
-  <!-- Skills -->
-  <section class="section" id="skills">
-    <div class="container">
-      <div class="section-head reveal"><div class="eyebrow">02 / Technical Arsenal</div><h2 class="section-title">技能<span class="hl">矩阵</span></h2><p class="section-desc">8 大核心技术方向，覆盖 Web、SSR、小程序、Hybrid、可视化与敏捷协作。</p></div>
-      <div class="skills-grid" id="skillsGrid"></div>
-    </div>
-  </section>
-
-  <!-- Education -->
-  <section class="section section-alt" id="education">
-    <div class="container">
-      <div class="section-head reveal"><div class="eyebrow">03 / Education</div><h2 class="section-title">教育<span class="hl">背景</span></h2></div>
-      <div class="edu-grid" id="eduGrid"></div>
-    </div>
-  </section>
-
-  <!-- Experience -->
-  <section class="section" id="experience">
-    <div class="container">
-      <div class="section-head reveal"><div class="eyebrow">04 / Work History</div><h2 class="section-title">工作<span class="hl">经历</span></h2><p class="section-desc">从初创公司到腾讯、OPPO 外派，再到短期外包与长隆项目，持续交付与沉淀。</p></div>
-      <div class="timeline" id="timeline"><div class="timeline-track"><div class="timeline-fill" id="timelineFill"></div></div><div id="timelineList"></div></div>
-    </div>
-  </section>
-
-  <!-- Projects -->
-  <section class="section section-alt" id="projects">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="eyebrow">05 / Selected Works · 14 Projects · 28 Screenshots</div>
-        <h2 class="section-title">工作<span class="hl">项目</span></h2>
+      <div class="work-controls reveal">
+        <div class="filters" id="filters" aria-label="项目分类"></div>
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="projectSearch" type="search" placeholder="查找项目或技术..." aria-label="搜索项目"></label>
       </div>
-      <div class="filters reveal" id="filters"></div>
       <div class="projects-grid" id="projectsGrid"></div>
-    </div>
-  </section>
+      <div class="empty-state" id="emptyState">没有找到符合条件的项目。</div>
+      <p class="project-count" id="projectCount" aria-live="polite"></p>
+    </section>
 
-  <!-- Contact -->
-  <section class="section" id="contact">
-    <div class="container">
-      <div class="contact-box reveal">
-        <div class="eyebrow" style="justify-content:center">06 / Let's Talk</div>
-        <h2>期待与你<span>一起创造</span></h2>
-        <p>7 年前端经验 · 1 周内到岗 · 欢迎聊聊技术、项目或新的机会</p>
-        <div class="contact-cards">
-          <div class="contact-item" data-copy="17688978848"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><div><small>PHONE</small><b>17688978848</b></div><span class="copy-hint" title="点击复制">⧉</span></div>
-          <div class="contact-item" data-copy="429461542@qq.com"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span><div><small>EMAIL</small><b>429461542@qq.com</b></div><span class="copy-hint" title="点击复制">⧉</span></div>
-          <div class="contact-item" data-copy="广东深圳"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><small>LOCATION</small><b>广东 · 深圳</b></div><span class="copy-hint">↗</span></div>
+    <section class="section about" id="about">
+      <div class="about-layout">
+        <div class="about-sticky reveal">
+          <div class="kicker">02 / About &amp; expertise</div>
+          <h2>保持好奇，<br><em>把事做好。</em></h2>
+          <p>喜欢钻研，也愿意分享。重视代码质量、沟通协作与产品细节，遇到问题先理解本质，再推动它落地解决。</p>
+          <div class="quote">“享受每一份从无到有的成就感。”</div>
         </div>
-        <div class="contact-actions">
-          <a class="btn btn-primary magnetic" href="mailto:429461542@qq.com">发送邮件 <svg class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
-          <a class="btn btn-ghost magnetic" href="assets/朱森林-7年前端工程师-17688978848-社招2.pdf" download>下载完整简历 PDF</a>
-          <a class="btn btn-ghost magnetic" href="https://zhumumu92.github.io/zhumumu92" target="_blank" rel="noopener">GitHub 网站 ↗</a>
-          <a class="btn btn-ghost magnetic" href="https://juejin.cn/user/4265760846784920" target="_blank" rel="noopener">掘金博客 ↗</a>
+        <div class="reveal">
+          <div class="skill-list">
+            <article class="skill"><span class="skill-number">01</span><div><h3>前端语言、框架与组件封装</h3><p>熟练使用 JavaScript、TypeScript、ES6+、HTML、CSS、Less、Vue 2 / 3、Pinia 及各种第三方插件；理解框架源码实现，能封装抽象通用组件与业务组件。</p><div class="skill-tags"><span>JavaScript</span><span>TypeScript</span><span>ES6+</span><span>HTML</span><span>CSS</span><span>Less</span><span>Vue 2 / 3</span><span>Pinia</span></div></div></article>
+            <article class="skill"><span class="skill-number">02</span><div><h3>Vue 生态与 UI 组件库</h3><p>熟悉 Vue 全家桶及常用组件库，可根据项目场景组合使用组件、插件与业务模块。</p><div class="skill-tags"><span>Element UI</span><span>Ant Design Vue</span><span>TDesign</span><span>iView</span><span>Vant UI</span><span>第三方 Vue 插件</span></div></div></article>
+            <article class="skill"><span class="skill-number">03</span><div><h3>Nuxt SSR 与 SEO</h3><p>熟练使用 Nuxt SSR 开发服务端渲染项目，优化门户官网的 SEO 与搜索引擎爬虫收录。</p><div class="skill-tags"><span>Nuxt SSR</span><span>服务端渲染</span><span>SEO</span></div></div></article>
+            <article class="skill"><span class="skill-number">04</span><div><h3>微信小程序开发</h3><p>熟练使用小程序原生语言及 API 开发微信小程序，项目实践涵盖页面、登录、支付、地图、网络请求和 Webview。</p><div class="skill-tags"><span>原生小程序</span><span>微信 API</span><span>微信支付</span><span>微信地图</span><span>Webview</span></div></div></article>
+            <article class="skill"><span class="skill-number">05</span><div><h3>ECharts 数据可视化</h3><p>熟练使用 ECharts 实现数据可视化图表，包含业务看板、房源分析图表与报告。</p><div class="skill-tags"><span>ECharts</span><span>柱状图</span><span>时间轴折线图</span><span>面积图</span><span>饼图</span></div></div></article>
+            <article class="skill"><span class="skill-number">06</span><div><h3>Web 地图交互开发</h3><p>熟练使用 Google Map、Mapbox GL 进行 Web 端地图交互开发，应用于房源、区域及学区信息展示。</p><div class="skill-tags"><span>Google Map</span><span>Mapbox GL</span><span>房源地图</span><span>区域数据</span></div></div></article>
+            <article class="skill"><span class="skill-number">07</span><div><h3>Android Hybrid APP H5</h3><p>熟练使用 JS Bridge 及埋点上报，进行 Android Hybrid APP H5 开发。</p><div class="skill-tags"><span>JS Bridge</span><span>Hybrid H5</span><span>埋点上报</span><span>Android</span></div></div></article>
+            <article class="skill"><span class="skill-number">08</span><div><h3>CI/CD、团队协作与 AI Agent</h3><p>熟悉 CI/CD 敏捷开发、多人分工与 Git 分支规范；积极跟进 AI Agent，赋能快速学习新技术、提升技术广度。</p><div class="skill-tags"><span>CI/CD</span><span>TAPD</span><span>JIRA</span><span>OPPO 研发云</span><span>码云</span><span>Coding</span><span>Git</span><span>AI Agent</span></div></div></article>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer><div class="container">© 2026 朱森林 · Crafted with <span class="mono">HTML / CSS / JS</span> · 用代码记录每一次从无到有</div></footer>
-</div>
-
-<!-- Fullscreen Lightbox Carousel -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="项目大图预览">
-  <div class="lb-top">
-    <div class="lb-title"><small id="lbIdx">01 / 14</small><span id="lbTitle"></span></div>
-    <div class="lb-tools">
-      <span class="lb-counter" id="lbCounter">1 / 2</span>
-      <button class="lb-btn wide" id="lbZoom" title="切换适应窗口 / 原始尺寸"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span id="lbZoomText">原始尺寸</span></button>
-      <button class="lb-btn" id="lbClose" title="关闭 (Esc)" aria-label="关闭预览"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
-    </div>
-  </div>
-  <div class="lb-stage" id="lbStage">
-    <button class="lb-nav prev" id="lbPrev" aria-label="上一张"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <img class="lb-img" id="lbImg" src="" alt="">
-    <button class="lb-nav next" id="lbNext" aria-label="下一张"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
-  </div>
-  <div class="lb-bottom">
-    <div class="lb-dots" id="lbDots"></div>
-    <div id="lbCaption"></div>
-    <div class="lb-hint">← / → 切换图片 · Esc 关闭 · 点击图片外区域退出 · 点击图片可切换适应/原图</div>
-  </div>
-</div>
-
-<button class="to-top" id="toTop" aria-label="回到顶部"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<div class="toast" id="toast"></div>
-
-<script>
-/* ============================================================
-   DATA — 内容来自简历 PDF；images 为 img 目录下真实项目截图
-   每个项目 2 张图片，共 14 × 2 = 28 张。
-   ============================================================ */
-const PROJECTS = [
-  {
-    title: '长隆总部直销客户端及管理系统', date: '2025.12 - 2026.3',
-    org: '汇睿数智科技（深圳）有限公司 · 外派广州长隆总部 IT 部', cat: 'WebApp & 小程序',
-    images: [
-      { src: 'img/cl-demo1.png', label: '消费卡管理系统' },
-      { src: 'img/cl-demo2.png', label: '消费卡管理系统' },
-      { src: 'img/cl-demo3.png', label: '长隆直销小程序' },
-      { src: 'img/cl-demo4.png', label: '长隆新票务后台管理系统' }
-    ],
-    desc: '负责迭代及维护直销微信小程序端、直销 Web 端（PC / Mobile）、直销 Backoffice 后管系统、消费卡后管系统，与后端紧密合作确保项目按时交付。',
-    highlights: ['直销小程序与 Web 端面向 C 端用户实现订票、订酒店', '后管系统支撑景区景点购票、订酒店、订餐等产品的增删改查', '覆盖 Vue2 / Vue3 双栈与原生小程序多端并行维护'],
-    stack: ['Vue2', 'Vue3 全家桶', 'Element Plus', '原生小程序'],
-    links: [{ label: '项目文档', url: 'https://docs.qq.com/doc/DQnNGS3JQaGNwTHVi' }]
-  },
-  {
-    title: 'IGS 同心金条 C 端小程序', date: '2025.11 - 2025.12',
-    org: '深圳兴联数科 · 从 0 到 1 交付', cat: '小程序',
-    images: [
-      { src: 'img/icg-index.png', label: '同心金条小程序 · 首页与商品展示' },
-      { src: 'img/icg-account.png', label: '同心金条小程序 · 用户个人信息页' },
-      { src: 'img/icg3.png', label: '同心金条小程序 · 商品详情页' },
-      { src: 'img/icg4.png', label: '同心金条小程序 · 确认订单页' },
-      { src: 'img/icg5.png', label: '同心金条小程序 · 订单结算页' },
-      { src: 'img/icg6.png', label: '同心金条小程序 · 订单详情页' },
-      { src: 'img/icg7.png', label: '同心金条小程序 · 购物车' },
-      { src: 'img/icg8.png', label: '同心金条小程序 · 地址管理页' },
-      { src: 'img/icg9.png', label: '同心金条小程序 · 自提点地图页' },
-      { src: 'img/icg10.png', label: '同心金条小程序 · 订单列表页' },
-    ],
-    desc: '负责金条电商平台小程序从 0 到 1 开发：用户注册登录、人身核验、商品首页与详情、购物车、确认订单、订单结算、订单列表与详情、个人中心、自提点地图及详情页等，利用大模型辅助实现快速开发与交付。',
-    highlights: ['商品查看、下单、支付与订单 CRUD 全链路维护', '用户个人信息、收货地址、自提码、分享商品等能力', '动态路由权限控制，基于角色自动生成 TabBar'],
-    stack: ['微信原生小程序', 'TDesign', 'Vant', 'E 政通核验', '微信地图', '微信支付'],
-    links: [
-      { label: '投资金 C 端小程序', url: 'https://docs.qq.com/doc/DQnZrWFVzT3pxd1NI' },
-      { label: '页面统计表', url: 'https://docs.qq.com/sheet/DQkJJcXd5Q2VDVmR1?tab=BB08J2' }
-    ]
-  },
-  {
-    title: '欢太浏览器运营后台', date: '2022.4 - 2024.3',
-    org: '武汉佰钧成 · 外派 OPPO 海外业务部', cat: 'WebApp',
-    images: [
-      { src: 'img/oBrowser1.gif', label: '浏览器运营后台' },
-      { src: 'img/oBrowser2.png', label: '频道服务 · 新增频道' },
-      { src: 'img/oBrowser3.png', label: '浏览器 · 宫格+列表' },
-      { src: 'img/oBrowser4.png', label: '浏览器 · 资源位内容轮换管理' },
-      { src: 'img/oBrowser5.png', label: '搜索 · 热搜策略配置' }
-    ],
-    desc: '为海外东南亚各国分公司的运营部门服务，动态配置管理各个国家地区的 OPPO、Realme、一加手机内置浏览器各业务功能模块的数据。',
-    highlights: ['五大核心模块：策略配置、信息流配置、浏览器配置、搜索配置、运营数据分析', '实现上传 Excel 批量新增功能与策略审核流', '完成菜单权限重构以及按钮级权限控制'],
-    stack: ['Vue2 / Vue3', 'Element UI', 'TypeScript', 'Excel 批量导入', '按钮级权限'],
-    links: [
-      { label: '策略审核流 Demo', url: 'https://6dzydr.csb.app/browser-portal' },
-      { label: 'Excel 批量新增', url: 'https://docs.qq.com/markdown/DQmNQZWVlc3l4d1hy' },
-      { label: '权限重构方案', url: 'https://docs.qq.com/markdown/DQkhHdGdsZkdoZEtR' }
-    ]
-  },
-  {
-    title: '欢太浏览器 APP - Android Hybrid H5', date: '2022.4 - 2022.8',
-    org: '武汉佰钧成 · 外派 OPPO 海外业务部', cat: 'Android Hybrid H5',
-    images: [
-      { src: 'img/girdPlus.png', label: '商业化名站宫格 H5 页面' },
-      { src: 'img/oBrowser3.png', label: '浏览器运营配置 · 信息流与搜索' }
-    ],
-    desc: '欢太浏览器首页名站模块宫格页，点击 Grid 图标跳转商业化名站 H5 页。项目背景为增加商业化名站下发个数、提升广告主影响预期，并提升浏览器 APP 的商业化收入。',
-    highlights: ['Android Hybrid APP 内嵌 H5 活动页开发', '适配多国家地区下发与 JS Bridge 交互', '支撑商业化名站广告位运营与收入增长'],
-    stack: ['JS Bridge', 'Hybrid H5', 'Vue2', 'VantUI', 'ES6+'],
-    links: [
-      { label: '项目文档', url: 'https://6dzydr.csb.app/gird-plus' },
-      { label: '线上地址', url: 'https://actimg.heytapimg.com/cdo-activity/static/htmls/index-ID-10185.index.html?actId=10185&region=ID&c=0#/home' }
-    ]
-  },
-  {
-    title: 'E 人事 - 联通在线', date: '2021.11 - 2022.1',
-    org: '深圳文思海辉 · 腾讯 S3 事业群人力资源平台部', cat: 'HR SaaS',
-    images: [
-      { src: 'img/EHR2.png', label: 'E人事 · 员工详情页-多标签联动编辑' },
-      { src: 'img/EHR3.png', label: 'E人事 · 员工详情页' },
-      { src: 'img/EHR4.png', label: 'E人事 · 待录入人员列表页' }
-    ],
-    desc: '针对联通集团子公司「联通在线」进行系统重构并私有化部署，解决原有系统人事信息无法实时掌握、数据统计缓慢、流程繁琐与管理效率低等问题。',
-    highlights: ['相比 SaaS 版去掉三级职位体系、新增人员、内置流程管理等', '录入人员详情页含任职、个人、奖励、处分、教育、工作、家庭、党政、附件九大 Tabs，其中四个标签页约一百多个可编辑字段', '任意标签点击编辑后联动放开四个标签页，暂存时 await 同步请求全量落库并异步刷新四页数据，涉及数十个公共与业务组件'],
-    stack: ['Vue2', 'Element UI', '复杂联动表单', '私有化部署', '全量暂存'],
-    links: [{ label: '线上地址', url: 'http://ehrcuc-unicom.test-caagw.yunassess.com' }]
-  },
-  {
-    title: '腾讯HR助手 - E人事国内版 & 海外版', date: '2020.6 - 2022.3',
-    org: '深圳文思海辉 · 外派腾讯滨海大厦 S3 事业群', cat: 'HR SaaS',
-    images: [
-      { src: 'img/EHR.gif', label: 'E人事 · 看板' },
-      { src: 'img/EHR1.png', label: 'E人事 · 员工列表页' },
-      { src: 'img/EHR5.png', label: 'E人事 · 批量维护' },
-      { src: 'img/EHR6.png', label: 'E人事 · 流程审批单据' },
-      { src: 'img/EHR7.png', label: 'E人事 · 流程审批表单低代码' },
-      { src: 'img/EHR-overseas1.png', label: 'E人事海外版' },
-      { src: 'img/EHR-overseas2.png', label: 'E人事海外版' },
-      { src: 'img/EHR-overseas3.png', label: 'E人事海外版' },
-      { src: 'img/EHR-overseas4.png', label: 'E人事海外版' },
-      { src: 'img/EHR-overseas5.png', label: 'E人事海外版' },
-    ],
-    desc: '集 PC 端、移动端一体的 HR 核心人事解决方案。入转调离轻松处理，员工信息全流程无缝流转，自定义打造高效灵活的员工数字化管理流程，落地员工全生命周期在线管理；打通微信企微审批流，数据双向同步。',
-    highlights: ['自研动态表单编辑器，支撑灵活可配置的人事业务流程', 'PC / 移动端一体化，打通企微审批流双向同步', '制定统一代码流程规范与 Git 分支管理规范'],
-    stack: ['Vue2', 'Element UI', '动态表单编辑器', 'VantUI', '小程序'],
-    links: [
-      { label: '动态表单编辑器（掘金）', url: 'https://juejin.cn/post/7121646787727163400' },
-      { label: '项目文档', url: 'https://6dzydr.csb.app/ehr' },
-      { label: '国内版', url: 'http://ehrnew-ehrdev.test-caagw.yunassess.com' },
-      { label: '海外版', url: 'http://ehrnew-ehrdev.test-caagw.yunassess.com/en-US' }
-    ]
-  },
-  {
-    title: 'LPS - 页面可视化编辑器', date: '2020.3 - 2020.6',
-    org: '深圳市阿卡索资讯股份有限公司', cat: '低代码',
-    images: [
-      { src: 'img/LPS-LowCode.png', label: 'LPS · 公共素材模块列表' },
-      { src: 'img/LPS-LowCode2.png', label: 'LPS · 公共素材编辑页' }
-    ],
-    desc: '内嵌在《数字化营销平台》中的独立业务模块，供公司内部 SEM 运营部门使用的低代码页面可视化搭建框架，将常用活动页业务模块抽象为素材，自助拖拽并自定义细节样式。',
-    highlights: ['运营同学拖拽素材即可快速搭建营销活动页', '支持组件样式与业务模块细节自定义', '与 Java 后台约定接口规范及数据结构并完成联调'],
-    stack: ['Vue2 全家桶', 'Element UI', '低代码', '拖拽搭建'],
-    links: [
-      { label: '项目文档', url: 'https://6dzydr.csb.app/lps' },
-      { label: '线上地址', url: 'https://dmpaio.acadsoc.com.cn' }
-    ]
-  },
-  {
-    title: '华美优胜新官网 - Vue Nuxt SSR', date: '2019.6 - 2019.10',
-    org: '北京优胜美房科技有限公司', cat: 'Web门户官网',
-    images: [
-      { src: 'img/HMYS.png', label: '华美优胜门户官网 · 首页' },
-      { src: 'img/HMYS2.png', label: '华美优胜门户官网 · 首页' },
-      { src: 'img/HMYS3.jpg', label: '华美优胜门户官网 · 关于我们' }
-    ],
-    desc: '公司官网展示多个业务板块、多国房源列表及详情页、移民留学、海外理财、资讯视频等，为国内高净值人群提供海外资产配置与出国移民全方位咨询服务。18 年 jQuery 初版 → Vue 重构 → 19 年 Nuxt SSR 重构保障 SEO 收录排名。',
-    highlights: ['Pages 46 个 .vue、Components 53 个 .vue、Router 50+ 页面，Node PM2 持续化部署阿里云 ECS', '房源对比功能：全局状态管理控制器 + 右下角吸附 hover 展开入口', '多国货币兑 RMB 联动汇率换算，自动千位分隔供业务组件复用'],
-    stack: ['Nuxt SSR', 'Vue2', 'AntD Vue', 'Mapbox GL', 'Echarts', 'Node PM2'],
-    links: [
-      { label: '线上地址', url: 'https://www.hminvestment.com' },
-      { label: 'Nuxt 重构复盘（掘金）', url: 'https://juejin.cn/post/7015534901403336711' }
-    ]
-  },
-  {
-    title: '华美优胜小程序', date: '2019.4 - 2019.5',
-    org: '北京优胜美房科技有限公司', cat: '小程序',
-    images: [
-      { src: 'img/HMYS-Wechat1.jpg', label: '华美优胜小程序 · 首页与热门城市' },
-      { src: 'img/HMYS-Wechat2.jpg', label: '华美优胜小程序 · 城市列表页' },
-      { src: 'img/HMYS-Wechat3.png', label: '华美优胜小程序 · 房源详情页' },
-      { src: 'img/HMYS-Wechat4.png', label: '华美优胜小程序 · 资讯详情页' },
-    ],
-    desc: '华美优胜公司微信客户端，与新官网 PC 端内容一致，统一由后管系统维护。独立完成页面布局设计与从 0 到 1 开发上线，Pages 共 19 个文件夹、21 个页面。',
-    highlights: ['首页、城市列表、房源列表与详情、美洽客服聊天、登录、个人中心、资讯等', '引入 Facebook runtime.js 兼容 async/await，构建全局登录与权限控制', '基于 Promise 封装 wx.request 为 Service.js；基于美洽 SDK 实现在线客服'],
-    stack: ['微信原生小程序', 'Vant Weapp', 'iView Weapp', '美洽 SDK', 'runtime.js'],
-    links: [{ label: '踩坑记录（掘金）', url: 'https://juejin.cn/post/7015913664041451527' }]
-  },
-  {
-    title: '优房数据小程序 - webview 图表 H5 页', date: '2019.1 - 2019.2',
-    org: '北京优胜美房科技有限公司', cat: 'H5 & 数据可视化',
-    images: [
-      { src: 'img/YFSJ-webview-chart.png', label: '房源详情页 · 房产数据图表' },
-    ],
-    desc: '服务于优房数据小程序房源详情页的数据可视化图表展示，利用小程序 Webview API 实现混合开发，独立完成布局设计与从 0 到 1 开发，Pages 目录共 114 个 .vue 业务组件。',
-    highlights: ['涵盖柱状图、时间轴折线图、大数据量面积折线图、饼图等图表组件', '八大模块：学校、本区域数据图表、区域概况、房租、房价、贷款、市场、地区与投资分析', '以 URL 路径命名区分八大业务文件夹'],
-    stack: ['Vue 全家桶', 'VantUI', 'Echarts', 'Webview 混合开发'],
-    links: [{ label: '线上示例', url: 'https://wechat.mf-data.com/MarketSituation?houseId=dd4644a2b51009782d328bb2738cc82b&zip=10002' }]
-  },
-  {
-    title: '优房数据 B 端 CRM 系统', date: '2018.4 - 2019.4',
-    org: '北京优胜美房科技有限公司', cat: 'CRM系统',
-    images: [
-      { src: 'img/YFSJ-B.png', label: '优房数据 B 端 · 房源列表与地图' },
-      { src: 'img/YFSJ-B2.png', label: '优房数据 B 端 · 新增自有新房' },
-      { src: 'img/YFSJ-B3.png', label: '优房数据 B 端 · 房源详情页' },
-    ],
-    desc: '为海内外投资人提供完全与美国同步的第三方精准数据，对不同区域房源进行分析并提供专业报告，通过深度分析做出房价及租金预测，并把房源与投资人精准推送，辅助投资决策。独立完成页面布局设计与从 0 到 1 开发。',
-    highlights: ['区域房源深度分析与房价 / 租金预测', 'Echarts 数据图表与 Mapbox GL 地图交互', '阿里云 OSS 大文件上传与 CRM 业务流程闭环'],
-    stack: ['Vue2', 'Element UI', 'Echarts', 'Mapbox GL', '阿里云 OSS'],
-    links: [
-      { label: '线上地址', url: 'http://beta-business.mf-data.com' },
-      { label: '项目复盘（掘金）', url: 'https://juejin.cn/post/7134925737630367752/' }
-    ]
-  },
-  {
-    title: '优房数据小程序', date: '2018.12 - 2019.2',
-    org: '北京优胜美房科技有限公司', cat: '小程序',
-    images: [
-      { src: 'img/YFSJ-C.jpg', label: '优房数据 C 端 · 首页与精选房源' },
-      { src: 'img/YFSJ-webview-chart.png', label: '房源详情页 · Webview 图表容器' }
-    ],
-    desc: '优房数据的小程序端版本，提供全美十大热门城市及其他城市的房源详细信息展示。参考行业友商，独立完成页面布局设计与从 0 到 1 开发，Pages 共 20 个文件夹、10 个页面。',
-    highlights: ['首页、搜索房源、房源列表与详情、资讯、登录、个人中心、我的收藏等', '封装 Search 公共搜索房源页', '房源详情页几十上百个图表采用 Webview 容器方案'],
-    stack: ['微信原生小程序', 'Vant Weapp', 'iView Weapp', 'Webview'],
-    links: [{ label: 'Webview 方案（掘金）', url: 'https://juejin.cn/post/7015913664041451527#heading-12' }]
-  },
-  {
-    title: '优房数据 C 端房源数据平台', date: '2017.4 - 2018.8',
-    org: '北京优胜美房科技有限公司', cat: 'Web门户官网',
-    images: [
-      { src: 'img/YFSJ-C.jpg', label: '优房数据 C 端 · 房源门户首页' },
-      { src: 'img/YFSJ-C2.png', label: '优房数据 C 端 · 房源门户首页' },
-      { src: 'img/YFSJ-C3.png', label: '优房数据 C 端 · 房源门户首页' },
-    ],
-    desc: '集海外房产信息、数据、收集、分析、营销及服务于一体的海外房产互联网平台，为国际买家、海外经纪人提供实时全面的房源数据，同时为投资服务机构提供精准客户画像、企业数据及服务接口，定制标准房源报告。',
-    highlights: ['Ping++ 聚合支付，前端使用轮询完成支付状态同步', 'Echarts 数据可视化与 Mapbox GL 地图学区信息', '独立完成页面布局设计与从 0 到 1 开发'],
-    stack: ['Vue2', 'iView UI', 'Echarts', 'Mapbox GL', 'Ping++', 'qrcoder'],
-    links: [
-      { label: '线上地址', url: 'http://beta-client.mf-data.com' },
-      { label: '项目复盘（掘金）', url: 'https://juejin.cn/post/7134935158511108132/' }
-    ]
-  },
-  {
-    title: '优房数据免 & 付费房产报告', date: '2017.4 - 2018.11',
-    org: '北京优胜美房科技有限公司', cat: '数据可视化',
-    images: [
-      { src: 'img/YFSJ-house-report.png', label: '房产报告 · 房源图片与基本信息' },
-      { src: 'img/YFSJ-webview-chart.png', label: '房产报告 · 区域图表与走势' }
-    ],
-    desc: '赋能 B&C 端增值业务的核心盈利点。B 端顾问与 C 端用户使用 Ping++ 购买付费报告额度后可生成当前房源付费报告，免费报告无额度限制但数据更精简。生成 PDF 报告可自行下载或分享给高净值客户。',
-    highlights: ['图片 + 文字 + 图表结构，提供中英双语切换', '涵盖房源图片、基本信息、特征、学校、区域图表、房租房价、贷款、市场、地区与地图学区信息', '独立完成页面布局设计与从 0 到 1 开发'],
-    stack: ['JavaWeb Thymeleaf', 'jQuery', 'Echarts', 'accounting.js', 'Ping++'],
-    links: [{ label: '项目文档', url: 'https://docs.qq.com/markdown/DQnNNVHhGSmRMWEtX' }]
-  }
-];
-
-const SKILLS = [
-  { icon: 'code', title: '前端核心语言', desc: '熟练使用 JS、TS、ES6+、HTML、CSS、Less，理解框架源码实现，抽象封装通用组件与业务组件。', tags: ['JavaScript', 'TypeScript', 'ES6+', 'HTML5', 'CSS3', 'Less'] },
-  { icon: 'vue', title: 'Vue 生态与组件库', desc: '精通 Vue2 / Vue3 全家桶与 Pinia，熟悉 Element、Ant Design Vue、TDesign、iView、VantUI 及第三方插件。', tags: ['Vue2', 'Vue3', 'Pinia', 'Element', 'AntD Vue', 'TDesign', 'VantUI'] },
-  { icon: 'server', title: 'Nuxt SSR & SEO', desc: '熟练使用 Nuxt SSR 开发服务端渲染项目，优化门户网站 SEO 与爬虫收录，Node PM2 部署。', tags: ['Nuxt.js', 'SSR', 'SEO', 'Node PM2'] },
-  { icon: 'mobile', title: '微信小程序', desc: '熟练使用小程序原生语言及 API，从 0 到 1 完成登录鉴权、支付、地图与 Webview 混合开发。', tags: ['原生小程序', 'Vant Weapp', '微信支付', 'Webview', 'JS SDK'] },
-  { icon: 'chart', title: '数据可视化', desc: '熟练使用 Echarts 实现柱状图、时间轴折线图、大数据量面积图、饼图等复杂图表与可视化报告。', tags: ['Echarts', '数据大屏', '可视化报告'] },
-  { icon: 'map', title: 'Web 地图交互', desc: '熟练使用 Google Map、Mapbox GL 进行房源地图、学区信息与地理数据交互开发。', tags: ['Google Map', 'Mapbox GL', 'GeoJSON'] },
-  { icon: 'hybrid', title: 'Hybrid APP H5', desc: '熟练使用 JS Bridge 及埋点上报，进行 Android Hybrid APP H5 活动页与商业化页面开发。', tags: ['JS Bridge', 'Hybrid H5', '埋点上报'] },
-  { icon: 'ai', title: 'AI Agent & 敏捷协作', desc: '拥抱 AI Agent 提效学习新技术；熟悉 TAPD、JIRA、研发云、Coding 等 CI/CD 流程与 Git 分支规范。', tags: ['AI Agent', 'CI/CD', 'TAPD', 'JIRA', 'Git'] }
-];
-
-const EXPERIENCE = [
-  { date: '2025.12 - 2026.3', company: '汇睿数智科技（深圳）有限公司', role: '兼职短期 · 前端开发工程师', badge: '外派广州长隆总部 IT 部', desc: '外派广州长隆总部-IT部，负责前端开发工作，和后端紧密合作开发，确保项目迭代按时交付。负责迭代及维护微信小程序端、直销Web PC端、直销Web Mobile端、直销后管等系统。', tags: ['JS', 'TS', 'Vue2', 'Vue3 全家桶', '原生小程序', 'Element Plus'] },
-  { date: '2024.7 - 2025.12', company: '深圳兴联数科', role: '兼职短期 · 前端开发工程师', badge: '项目外包', desc: '项目外包兼职短期前端，照顾病人的闲暇时间，零散接外包项目，负责前端开发，确保项目按时交付。', tags: ['JS', 'TS', 'Vue2', 'Vue3 全家桶', '原生小程序', 'TDesign', 'VantUI'] },
-  { date: '2022.4 - 2024.3', company: '武汉佰钧成技术有限责任公司', role: '前端开发工程师', badge: '外派 OPPO 海外业务部', desc: '外派华润前海中心-OPPO-海外业务部，负责海外部门的东南亚各个国家地区的OPPO、Realme、一加手机的内置浏览器的运营后台、全搜端内运营后台，及Games Hybrid APP H5活动页的开发与维护。根据PM和Leader规划的项目迭代排期计划，负责与产品、测试、开发同学就项目需求、进度和问题对齐拉通，推动问题解决。 ', tags: ['JS', 'ES6+', 'TS', 'Vue2 / Vue3', 'ElementUI', 'VantUI', 'Hybrid H5'] },
-  { date: '2020.6 - 2022.3', company: '深圳文思海辉信息技术有限公司', role: '前端开发工程师', badge: '外派腾讯 S3 事业群', desc: '外派腾讯滨海大厦，在鹅厂S3事业群-人力资源平台部。本部门打造的一站式HR SaaS数字化生态解决方案，本人负责闭环生态里的E人事核心人事项目。根据PM规划的项目迭代计划，分配前端开发资源，负责与产品、测试、开发同学就项目需求、进度和问题对齐拉通，推动问题解决。日常开发中注重分享代码优化，Bug解决方案避坑，和其他前端同学制定并统一代码流程规范以及分支管理规范，并持续优化前端页面交互体验。', tags: ['JS', 'ES6+', 'Vue2 全家桶', 'ElementUI', 'VantUI', '小程序'] },
-  { date: '2020.3 - 2020.6', company: '深圳市阿卡索资讯股份有限公司', role: '前端开发工程师', badge: 'SEM 部门', desc: '个人负责开发公司内部SEM部门运营岗使用的，低代码可视化搭建系统，跟组长Leader、Java同事沟通探讨业务需求，约定接口规范及数据结构，并对接完成业务功能模块的数据交互。', tags: ['JS', 'ES6+', 'Vue2 全家桶', 'ElementUI', '低代码'] },
-  { date: '2017.3 - 2019.12', company: '北京优胜美房科技有限公司', role: '前端开发工程师', badge: 'ToB / ToC 全栈前端', desc: '个人独立负责公司多个ToB、ToC产品，PC端、移动端及小程序的开发，配合CTO和Java后台同事进行业务需求评审会，探讨技术解决方案，和Java后台同事制定业务模块功能API接口及数据结构，并完成接口联调及自测，开发完毕后并独立部署到阿里云，网安平台域名备案及后续迭代修复工作。', tags: ['jQuery', 'Vue2', 'Nuxt.js', 'ElementUI', 'AntD Vue', 'iView', 'VantUI', '小程序'] }
-];
-
-const EDUCATION = [
-  { date: '2021.3 - 2024.12', school: '广东东软学院', major: '函授本科 · 软件工程' },
-  { date: '2017.3 - 2019.7', school: '北京石油化工学院', major: '业余大专 · 计算机应用技术' }
-];
-
-const ICONS = {
-  code: '<path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/>',
-  vue: '<path d="M2 4h4l6 10 6-10h4L12 21 2 4z"/><path d="M8 4l4 7 4-7"/>',
-  server: '<rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/>',
-  mobile: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
-  chart: '<path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/>',
-  map: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
-  hybrid: '<path d="M12 2a4 4 0 0 0-4 4v4a4 4 0 0 0 8 0V6a4 4 0 0 0-4-4z"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/>',
-  ai: '<path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/>'
-};
-const svg = (path, size = 18) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const extIcon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M7 7h10v10"/></svg>';
-const chevL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>';
-const chevR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>';
-
-/* ============================================================
-   Render
-   ============================================================ */
-const marqueeItems = ['Vue3', 'TypeScript', 'Nuxt SSR', 'Pinia', '微信小程序', 'ECharts', 'Mapbox GL', 'Google Map', 'JS Bridge', 'Element Plus', 'Ant Design Vue', 'TDesign', 'VantUI', '低代码', 'Hybrid H5', 'CI/CD', 'AI Agent', 'Node PM2', 'Ping++', 'TAPD'];
-document.getElementById('marquee').innerHTML = [...marqueeItems, ...marqueeItems].map(t => `<span>◆ ${esc(t)}</span>`).join('');
-
-document.getElementById('skillsGrid').innerHTML = SKILLS.map((s, i) => `
-  <article class="skill-card reveal" style="--d:${i * 60}ms">
-    <div class="skill-idx">SKILL / 0${i + 1}</div>
-    <div class="skill-icon">${svg(ICONS[s.icon], 20)}</div>
-    <h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p>
-    <div class="skill-tags">${s.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
-  </article>`).join('');
-
-document.getElementById('timelineList').innerHTML = EXPERIENCE.map((e, i) => `
-  <div class="tl-item reveal" style="--d:${i * 70}ms">
-    <div class="tl-dot"></div>
-    <div class="tl-card">
-      <div class="tl-top"><span class="tl-date">${esc(e.date)}</span><span class="tl-badge">${esc(e.badge)}</span></div>
-      <div class="tl-company">${esc(e.company)}</div><div class="tl-role">${esc(e.role)}</div>
-      <p class="tl-desc">${esc(e.desc)}</p>
-      <div class="tl-tags">${e.tags.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
-    </div>
-  </div>`).join('');
-
-document.getElementById('eduGrid').innerHTML = EDUCATION.map((e, i) => `
-  <div class="edu-card reveal" style="--d:${i * 100}ms">
-    <div class="edu-icon">${svg('<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>', 22)}</div>
-    <div><div class="edu-date">${esc(e.date)}</div><div class="edu-school">${esc(e.school)}</div><div class="edu-major">${esc(e.major)}</div></div>
-  </div>`).join('');
-
-const CATS = ['全部', ...new Set(PROJECTS.map(p => p.cat))];
-const filtersEl = document.getElementById('filters');
-filtersEl.innerHTML = CATS.map((c, i) => {
-  const n = c === '全部' ? PROJECTS.length : PROJECTS.filter(p => p.cat === c).length;
-  return `<button class="filter-btn ${i === 0 ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}<em>${n}</em></button>`;
-}).join('');
-
-const gridEl = document.getElementById('projectsGrid');
-gridEl.innerHTML = PROJECTS.map((p, i) => `
-  <article class="project-card reveal" data-index="${i}" data-cat="${esc(p.cat)}" style="--d:${Math.min(i, 5) * 55}ms">
-    <div class="carousel" data-p="${i}" aria-label="${esc(p.title)} 图片轮播">
-      <div class="c-track">
-        ${p.images.map((im, si) => `
-          <div class="slide ${si === 0 ? 'active' : ''}" data-s="${si}">
-            <img class="slide-bg" src="${esc(im.src)}" alt="" aria-hidden="true" loading="lazy">
-            <img class="slide-img" src="${esc(im.src)}" alt="${esc(p.title + ' · ' + im.label)}" loading="lazy" data-open="${i}" data-slide="${si}">
-          </div>`).join('')}
+    <section class="section" id="experience">
+      <div class="experience-layout">
+        <div class="experience-intro reveal">
+          <div class="kicker">03 / Career history</div>
+          <h2 class="section-title">工作经历</h2>
+          <p>与产品、设计、测试和后端伙伴协作，从方案讨论到上线交付，持续解决业务中的真实问题。</p>
+          <div class="experience-years">2017 — 2026 · SHENZHEN</div>
+        </div>
+        <div class="timeline">
+          <article class="job reveal"><div class="job-top"><h3>汇睿数智科技（深圳）有限公司</h3><time class="job-date">2025.12 — 2026.03</time></div><div class="job-role">兼职短期 · 前端开发工程师 · 外派广州长隆总部 IT 部</div><p>负责前端开发，与后端紧密合作确保项目迭代按时交付；迭代及维护微信小程序端、直销 Web PC 端、直销 Web Mobile 端和直销后管系统。主要技术栈为 JS、TS、Vue 2 / 3 全家桶、原生小程序与 Element Plus。</p><div class="job-tech"><span>JS / TS</span><span>Vue 2 / 3</span><span>原生小程序</span><span>Element Plus</span></div></article>
+          <article class="job reveal"><div class="job-top"><h3>深圳兴联数科</h3><time class="job-date">2024.07 — 2025.12</time></div><div class="job-role">兼职短期 · 前端开发工程师</div><p>利用照顾病人的闲暇时间零散承接外包项目，负责前端开发并确保项目按时交付。主要技术栈为 JS、TS、Vue 2 / 3 全家桶及原生小程序，使用 TDesign、Vant UI。</p><div class="job-tech"><span>JS / TS</span><span>Vue 2 / 3</span><span>原生小程序</span><span>TDesign</span><span>Vant UI</span></div></article>
+          <article class="job reveal"><div class="job-top"><h3>武汉佰钧成技术有限责任公司 · OPPO</h3><time class="job-date">2022.04 — 2024.03</time></div><div class="job-role">前端开发工程师 · 外派华润前海中心 OPPO 海外业务部</div><p>负责东南亚各国 OPPO、Realme、一加手机内置浏览器运营后台、全搜端内运营后台及 Games Hybrid APP H5 活动页开发维护。按 PM 和 Leader 规划的迭代排期，与产品、测试、开发协同对齐需求、进度和问题并推动解决。前端技术栈包括 JS、ES6+、TS、HTML、CSS3、Less、Vue 2 / 3 全家桶及第三方插件、Element UI、Vant UI。</p><div class="job-tech"><span>JS / ES6+ / TS</span><span>HTML / CSS / Less</span><span>Vue 2 / 3</span><span>Element UI</span><span>Vant UI</span><span>Hybrid H5</span></div></article>
+          <article class="job reveal"><div class="job-top"><h3>深圳文思海辉信息技术有限公司 · 腾讯</h3><time class="job-date">2020.06 — 2022.03</time></div><div class="job-role">前端开发工程师 · 外派腾讯滨海大厦 S3 事业群人力资源平台部</div><p>负责一站式 HR SaaS 数字化生态中的 E 人事核心项目。按 PM 迭代计划分配前端资源，与产品、测试、开发对齐需求、进度并推动问题解决；分享代码优化与 Bug 避坑方案，与前端同学制定代码流程及分支管理规范，持续优化页面交互体验。技术栈包括 JS、ES6+、HTML、CSS3、Less、Vue 2 全家桶及第三方插件、Element UI、Vant UI、微信小程序。</p><div class="job-tech"><span>JS / ES6+</span><span>Vue 2</span><span>Element UI</span><span>Vant UI</span><span>微信小程序</span></div></article>
+          <article class="job reveal"><div class="job-top"><h3>深圳市阿卡索资讯股份有限公司</h3><time class="job-date">2020.03 — 2020.06</time></div><div class="job-role">前端开发工程师</div><p>独立开发公司内部 SEM 部门运营岗使用的低代码可视化搭建系统；与组长及 Java 同事沟通业务需求、约定接口规范和数据结构，并完成业务功能模块数据交互。技术栈包括 JS、ES6+、HTML、CSS3、Less、Vue 2 全家桶与 Element UI。</p><div class="job-tech"><span>JS / ES6+</span><span>HTML / CSS3 / Less</span><span>Vue 2</span><span>Element UI</span><span>低代码</span></div></article>
+          <article class="job reveal"><div class="job-top"><h3>北京优胜美房科技有限公司</h3><time class="job-date">2017.03 — 2019.12</time></div><div class="job-role">前端开发工程师</div><p>负责多个 ToB、ToC 产品，覆盖 PC、移动端和小程序。与 CTO、Java 后端参加需求评审、讨论技术方案，制定业务 API 和数据结构，完成接口联调与自测；开发后独立部署阿里云、办理网安平台域名备案并跟进后续迭代修复。技术栈包括 JS、ES6+、HTML、CSS3、Less、jQuery、Vue 2 全家桶及第三方插件、Nuxt.js、Element UI、Ant Design Vue、iView UI、Vant UI、小程序。</p><div class="job-tech"><span>JS / ES6+</span><span>jQuery</span><span>Vue 2</span><span>Nuxt.js</span><span>Element / AntD / iView / Vant</span><span>小程序</span></div></article>
+        </div>
       </div>
-      <span class="c-num">${String(i + 1).padStart(2, '0')}</span>
-      <span class="c-cat">${esc(p.cat)}</span>
-      <button class="c-arrow prev" data-dir="-1" aria-label="上一张">${chevL}</button>
-      <button class="c-arrow next" data-dir="1" aria-label="下一张">${chevR}</button>
-      <button class="c-expand" data-open="${i}" title="全屏预览大图">全屏看图 ${extIcon}</button>
-      <div class="c-dots">${p.images.map((_, si) => `<button class="c-dot ${si === 0 ? 'active' : ''}" data-slide="${si}" aria-label="第 ${si + 1} 张"></button>`).join('')}</div>
-      <div class="c-progress"><i></i></div>
-    </div>
-    <div class="p-body">
-      <div class="p-meta"><span class="date">${esc(p.date)}</span><span>·</span><span>${esc(p.org)}</span></div>
-      <h3 class="p-title">${esc(p.title)}</h3>
-      <p class="p-desc">${esc(p.desc)}</p>
-      <ul class="p-highlights">${p.highlights.slice(0, 2).map(h => `<li>${esc(h)}</li>`).join('')}</ul>
-      <div class="p-tags">${p.stack.slice(0, 5).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
-      <div class="p-foot">
-        ${p.links.slice(0, 2).map(l => `<a class="p-link" href="${esc(l.url)}" target="_blank" rel="noopener" data-stop>${esc(l.label)} ${extIcon}</a>`).join('')}
-        <span class="p-slide-label" data-label-for="${i}">${esc(p.images[0].label)}</span>
+    </section>
+
+    <section class="education" id="education">
+      <div class="education-head reveal"><div><div class="kicker">04 / Education</div><h2>教育背景</h2></div><span style="color:var(--muted);font-size:10px">学习 · 实践 · 持续成长</span></div>
+      <div class="education-grid">
+        <article class="education-item reveal"><span class="education-date">2021.03 — 2024.12</span><h3>广东东软学院</h3><p>函授本科 · 软件工程</p></article>
+        <article class="education-item reveal"><span class="education-date">2017.03 — 2019.07</span><h3>北京石油化工学院</h3><p>业余大专 · 计算机应用技术</p></article>
       </div>
-    </div>
-  </article>`).join('');
+    </section>
 
-/* ============================================================
-   Carousel Logic (2 slides per project, 14 carousels)
-   ============================================================ */
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const AUTO_MS = 5500;
-const cState = PROJECTS.map(() => ({ idx: 0, visible: false, hover: false, timer: null }));
-let lbOpen = false;
+    <section class="contact" id="contact">
+      <div class="contact-grid reveal">
+        <div><div class="kicker">05 / Get in touch</div><h2>一起做好<br><em>下一件事。</em></h2></div>
+        <p>正在寻找新的前端工程师机会。欢迎通过邮件或电话联系，一起聊聊产品、技术与合作。</p>
+      </div>
+      <div class="contact-line">
+        <div class="contact-list"><a href="mailto:429461542@qq.com">429461542@qq.com</a><a href="tel:+8617688978848">176 8897 8848</a><a href="https://github.com/zhumumu1992" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://juejin.cn/user/4265760846784920" target="_blank" rel="noopener noreferrer">掘金 ↗</a></div>
+        <div class="contact-actions"><a href="mailto:429461542@qq.com">发送邮件 ↗</a><a href="assets/朱森林-7年前端工程师-17688978848-社招.pdf" download>下载 PDF 简历 ↓</a></div>
+      </div>
+      <footer class="footer"><span>© <span id="year"></span> 朱森林 · 用心做好每一个细节</span><a href="#home">回到顶部 ↑</a></footer>
+    </section>
+  </main>
 
-function paintCarousel(p, idx) {
-  idx = (idx + PROJECTS[p].images.length) % PROJECTS[p].images.length;
-  cState[p].idx = idx;
-  const c = gridEl.querySelector(`.carousel[data-p="${p}"]`);
-  if (!c) return;
-  c.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('active', i === idx));
-  c.querySelectorAll('.c-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
-  const lbl = gridEl.querySelector(`[data-label-for="${p}"]`);
-  if (lbl) lbl.textContent = PROJECTS[p].images[idx].label;
-  const bar = c.querySelector('.c-progress i');
-  bar.style.animation = 'none'; void bar.offsetWidth;
-  bar.style.animation = (!reduced && cState[p].visible && !cState[p].hover && !lbOpen) ? `cFill ${AUTO_MS}ms linear forwards` : 'none';
-}
-function stopAuto(p) { clearTimeout(cState[p].timer); cState[p].timer = null; }
-function scheduleAuto(p) {
-  stopAuto(p);
-  const s = cState[p];
-  if (reduced || !s.visible || s.hover || lbOpen || document.hidden) {
-    const bar = gridEl.querySelector(`.carousel[data-p="${p}"] .c-progress i`);
-    if (bar) bar.style.animation = 'none';
-    return;
-  }
-  paintCarousel(p, s.idx);
-  s.timer = setTimeout(() => { paintCarousel(p, s.idx + 1); scheduleAuto(p); }, AUTO_MS);
-}
-function switchSlide(p, idx) { paintCarousel(p, idx); scheduleAuto(p); }
+  <dialog id="imagePreview" class="image-preview" aria-label="项目图片全屏预览">
+    <button class="image-preview-close" id="imagePreviewClose" type="button" aria-label="关闭图片预览"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <div class="image-preview-stage" id="imagePreviewStage"><img id="imagePreviewImage" src="" alt=""></div>
+  </dialog>
+  <dialog id="projectDialog" aria-labelledby="dialogTitle">
+    <div class="modal-image"><img id="dialogImage" src="" alt=""><button class="modal-close" id="modalClose" aria-label="关闭项目详情"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="modal-body"><div class="modal-kind" id="dialogKind"></div><h2 id="dialogTitle"></h2><div class="modal-meta" id="dialogMeta"></div><p id="dialogDescription"></p><h3 class="modal-subhead">项目功能与技术实践</h3><ul class="modal-features" id="dialogFeatures"></ul><div class="modal-tags" id="dialogTags"></div><h3 class="modal-subhead">项目资料</h3><div class="modal-resources" id="dialogResources"></div></div>
+  </dialog>
+  <button class="back-top" id="backTop" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
 
-gridEl.addEventListener('click', e => {
-  const card = e.target.closest('.project-card');
-  if (!card) return;
-  const p = Number(card.dataset.index);
-  const arrow = e.target.closest('.c-arrow');
-  if (arrow) { e.stopPropagation(); switchSlide(p, cState[p].idx + Number(arrow.dataset.dir)); return; }
-  const dot = e.target.closest('.c-dot');
-  if (dot) { e.stopPropagation(); switchSlide(p, Number(dot.dataset.slide)); return; }
-  const op = e.target.closest('[data-open]');
-  if (op) { e.stopPropagation(); openLightbox(p, Number(op.dataset.slide ?? cState[p].idx)); return; }
-  if (e.target.closest('[data-stop]')) return;
-  // Clicking anywhere on carousel image area opens lightbox
-  if (e.target.closest('.carousel')) { openLightbox(p, cState[p].idx); return; }
-});
-
-gridEl.addEventListener('pointerover', e => {
-  const c = e.target.closest('.carousel');
-  if (!c) return;
-  const p = Number(c.dataset.p);
-  if (!cState[p].hover) { cState[p].hover = true; stopAuto(p); paintCarousel(p, cState[p].idx); }
-});
-gridEl.addEventListener('pointerout', e => {
-  const c = e.target.closest('.carousel');
-  if (!c || c.contains(e.relatedTarget)) return;
-  const p = Number(c.dataset.p);
-  cState[p].hover = false; scheduleAuto(p);
-});
-
-// Swipe on card carousels
-let cTouch = null;
-gridEl.addEventListener('pointerdown', e => {
-  const c = e.target.closest('.carousel');
-  if (c) cTouch = { p: Number(c.dataset.p), x: e.clientX, y: e.clientY };
-});
-gridEl.addEventListener('pointerup', e => {
-  if (!cTouch) return;
-  const dx = e.clientX - cTouch.x, dy = e.clientY - cTouch.y;
-  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
-    switchSlide(cTouch.p, cState[cTouch.p].idx + (dx < 0 ? 1 : -1));
-  }
-  cTouch = null;
-});
-
-// Auto-play only when visible
-const visIo = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    const p = Number(en.target.dataset.p);
-    cState[p].visible = en.isIntersecting;
-    if (en.isIntersecting) scheduleAuto(p); else stopAuto(p);
-  });
-}, { threshold: .25 });
-gridEl.querySelectorAll('.carousel').forEach(c => visIo.observe(c));
-
-/* ============================================================
-   Fullscreen Lightbox Carousel
-   ============================================================ */
-const lb = document.getElementById('lightbox');
-const lbStage = document.getElementById('lbStage');
-const lbImg = document.getElementById('lbImg');
-const lbCaption = document.getElementById('lbCaption');
-const lbCounter = document.getElementById('lbCounter');
-const lbDots = document.getElementById('lbDots');
-const lbZoomBtn = document.getElementById('lbZoom');
-const lbZoomText = document.getElementById('lbZoomText');
-let lbP = 0, lbS = 0, lbZoom = false;
-
-function setZoom(on) {
-  lbZoom = on;
-  lbStage.classList.toggle('zoomed', on);
-  lbZoomText.textContent = on ? '适应窗口' : '原始尺寸';
-}
-function renderLightbox(animate = true) {
-  const p = PROJECTS[lbP], im = p.images[lbS];
-  const apply = () => {
-    lbImg.src = im.src;
-    lbImg.alt = p.title + ' · ' + im.label;
-    lbImg.classList.remove('swapping');
-  };
-  if (animate && !reduced) {
-    lbImg.classList.add('swapping');
-    setTimeout(apply, 140);
-  } else apply();
-  document.getElementById('lbTitle').textContent = p.title;
-  document.getElementById('lbIdx').textContent = `${String(lbP + 1).padStart(2, '0')} / ${PROJECTS.length}`;
-  lbCounter.textContent = `${lbS + 1} / ${p.images.length}`;
-  lbCaption.textContent = im.label;
-  lbDots.innerHTML = p.images.map((_, i) => `<button class="lb-dot ${i === lbS ? 'active' : ''}" data-lbs="${i}" aria-label="第 ${i + 1} 张"></button>`).join('');
-  setZoom(false);
-}
-function openLightbox(p, s = 0) {
-  lbP = p; lbS = ((s % PROJECTS[p].images.length) + PROJECTS[p].images.length) % PROJECTS[p].images.length;
-  lbOpen = true;
-  PROJECTS.forEach((_, i) => stopAuto(i));
-  renderLightbox(false);
-  lb.classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-function closeLightbox() {
-  lbOpen = false; lb.classList.remove('open'); document.body.style.overflow = '';
-  setZoom(false);
-  cState.forEach((_, i) => { if (cState[i].visible) scheduleAuto(i); });
-}
-function lbMove(d) {
-  const n = PROJECTS[lbP].images.length;
-  lbS = (lbS + d + n) % n;
-  renderLightbox(true);
-}
-document.getElementById('lbClose').onclick = closeLightbox;
-document.getElementById('lbPrev').onclick = () => lbMove(-1);
-document.getElementById('lbNext').onclick = () => lbMove(1);
-lbDots.addEventListener('click', e => {
-  const b = e.target.closest('[data-lbs]');
-  if (b) { lbS = Number(b.dataset.lbs); renderLightbox(true); }
-});
-lbZoomBtn.onclick = () => setZoom(!lbZoom);
-lbImg.onclick = e => { e.stopPropagation(); setZoom(!lbZoom); };
-lbStage.addEventListener('click', e => { if (e.target === lbStage) closeLightbox(); });
-document.addEventListener('keydown', e => {
-  if (!lbOpen) return;
-  if (e.key === 'Escape') closeLightbox();
-  if (e.key === 'ArrowLeft') lbMove(-1);
-  if (e.key === 'ArrowRight') lbMove(1);
-  if (e.key === '+' || e.key === '=') setZoom(true);
-  if (e.key === '-') setZoom(false);
-});
-let lbTouch = null;
-lbStage.addEventListener('pointerdown', e => { lbTouch = { x: e.clientX, y: e.clientY }; });
-lbStage.addEventListener('pointerup', e => {
-  if (!lbTouch) return;
-  const dx = e.clientX - lbTouch.x, dy = e.clientY - lbTouch.y;
-  if (!lbZoom && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) lbMove(dx < 0 ? 1 : -1);
-  lbTouch = null;
-});
-
-/* Filters */
-filtersEl.addEventListener('click', e => {
-  const btn = e.target.closest('.filter-btn');
-  if (!btn) return;
-  filtersEl.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  const cat = btn.dataset.cat;
-  gridEl.querySelectorAll('.project-card').forEach((card, i) => {
-    const show = cat === '全部' || card.dataset.cat === cat;
-    card.classList.toggle('hide', !show);
-    if (show) {
-      card.style.animation = 'none'; void card.offsetWidth;
-      card.style.animation = `cardIn .5s var(--ease) ${i * 25}ms both`;
-      card.classList.add('in');
-    }
-  });
-});
-
-/* ============================================================
-   Global Interactions
-   ============================================================ */
-const io = new IntersectionObserver(entries => {
-  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-}, { threshold: .1, rootMargin: '0px 0px -40px 0px' });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-const countIo = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (!en.isIntersecting) return;
-    const el = en.target, target = +el.dataset.count;
-    if (reduced) { el.textContent = target; return; }
-    let n = 0; const step = Math.max(1, Math.ceil(target / 28));
-    const timer = setInterval(() => {
-      n += step;
-      if (n >= target) { el.textContent = target; clearInterval(timer); }
-      else el.textContent = n;
-    }, 28);
-    countIo.unobserve(el);
-  });
-}, { threshold: .5 });
-document.querySelectorAll('[data-count]').forEach(el => countIo.observe(el));
-
-const phrases = ['Vue3 · Pinia · TypeScript', 'Nuxt SSR · SEO 优化', '微信小程序 · 原生 & 混合开发', 'ECharts · Mapbox GL 可视化', 'Hybrid H5 · JS Bridge', 'AI Agent 赋能前端工程化'];
-const twEl = document.getElementById('typewriter');
-if (!reduced) {
-  let pi = 0, ci = 0, del = false;
-  (function tick() {
-    const cur = phrases[pi]; ci += del ? -1 : 1;
-    twEl.textContent = cur.slice(0, ci);
-    let wait = del ? 42 : 88;
-    if (!del && ci === cur.length) { del = true; wait = 1900; }
-    else if (del && ci === 0) { del = false; pi = (pi + 1) % phrases.length; wait = 380; }
-    setTimeout(tick, wait);
-  })();
-} else twEl.textContent = phrases[0];
-
-const nav = document.getElementById('nav'), bar = document.getElementById('progressBar');
-const toTop = document.getElementById('toTop'), fill = document.getElementById('timelineFill');
-const timeline = document.getElementById('timeline');
-const sections = [...document.querySelectorAll('section[id]')];
-const navLinks = [...document.querySelectorAll('.nav-link')];
-function onScroll() {
-  const y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
-  bar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
-  nav.classList.toggle('scrolled', y > 30);
-  toTop.classList.toggle('show', y > 600);
-  let active = '';
-  sections.forEach(s => { if (y + 180 >= s.offsetTop) active = s.id; });
-  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + active));
-  const rect = timeline.getBoundingClientRect();
-  const p = Math.min(1, Math.max(0, (window.innerHeight * .62 - rect.top) / rect.height));
-  fill.style.height = (p * 100) + '%';
-}
-window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
-
-const themeBtn = document.getElementById('themeBtn'), themeIcon = document.getElementById('themeIcon');
-function applyTheme(t) {
-  document.documentElement.dataset.theme = t;
-  themeIcon.setAttribute('d', t === 'dark'
-    ? 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'
-    : 'M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z');
-  localStorage.setItem('zs8-theme', t);
-}
-applyTheme(localStorage.getItem('zs8-theme') || 'dark');
-themeBtn.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
-
-const navToggle = document.getElementById('navToggle'), navMenu = document.getElementById('navLinks');
-navToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
-navMenu.addEventListener('click', e => { if (e.target.closest('a')) navMenu.classList.remove('open'); });
-toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-const toast = document.getElementById('toast'); let toastTimer;
-function showToast(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2200); }
-document.querySelectorAll('[data-copy]').forEach(el => {
-  el.addEventListener('click', () => {
-    const val = el.dataset.copy;
-    if (navigator.clipboard) navigator.clipboard.writeText(val).then(() => showToast('已复制：' + val)).catch(() => showToast(val));
-    else showToast(val);
-  });
-});
-
-if (!reduced && window.matchMedia('(pointer: fine)').matches) {
-  const glow = document.getElementById('cursorGlow');
-  let gx = innerWidth / 2, gy = innerHeight / 2, tx = gx, ty = gy;
-  window.addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
-  (function loopGlow() { gx += (tx - gx) * .1; gy += (ty - gy) * .1; glow.style.left = gx + 'px'; glow.style.top = gy + 'px'; requestAnimationFrame(loopGlow); })();
-  document.querySelectorAll('.magnetic').forEach(btn => {
-    btn.addEventListener('pointermove', e => {
-      const r = btn.getBoundingClientRect();
-      btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .16}px, ${(e.clientY - r.top - r.height / 2) * .22}px)`;
-    });
-    btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
-  });
-  const card = document.getElementById('identityCard');
-  document.querySelector('.hero-visual').addEventListener('pointermove', e => {
-    const r = card.getBoundingClientRect();
-    card.style.transform = `perspective(900px) rotateX(${(e.clientY - (r.top + r.height / 2)) / r.height * -12}deg) rotateY(${(e.clientX - (r.left + r.width / 2)) / r.width * 12}deg)`;
-  });
-  document.querySelector('.hero-visual').addEventListener('pointerleave', () => { card.style.transform = ''; });
-}
-
-(function initParticles() {
-  if (reduced) return;
-  const cv = document.getElementById('particles'), ctx = cv.getContext('2d');
-  let w, h, pts = [];
-  function resize() {
-    w = cv.width = innerWidth; h = cv.height = innerHeight;
-    pts = Array.from({ length: Math.min(70, Math.floor(w * h / 22000)) }, () => ({
-      x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .32, vy: (Math.random() - .5) * .32, r: Math.random() * 1.6 + .6
-    }));
-  }
-  resize(); addEventListener('resize', resize);
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-    const rgb = document.documentElement.dataset.theme !== 'light' ? '245,158,11' : '194,103,10';
-    for (let i = 0; i < pts.length; i++) {
-      const p = pts[i]; p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > w) p.vx *= -1;
-      if (p.y < 0 || p.y > h) p.vy *= -1;
-      ctx.fillStyle = `rgba(${rgb},.55)`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-      for (let j = i + 1; j < pts.length; j++) {
-        const q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y);
-        if (d < 130) { ctx.strokeStyle = `rgba(${rgb},${(1 - d / 130) * .18})`; ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+  <script>
+    const projects = [
+      {
+        title: "长隆总部直销客户端及管理系统", date: "2025.12 — 2026.03", category: "直销系统", kind: "platform", role: "前端开发工程师",
+        image: "img/cl-demo1.png", images: ["img/cl-demo1.png", "img/cl-demo2.png", "img/cl-demo3.png", "img/cl-demo4.png"], alt: "长隆直销业务系统界面",
+        description: "负责迭代维护直销微信小程序、直销 Web（PC、Mobile）、直销 Backoffice 后管系统及消费卡后管系统。",
+        features: [
+          "直销小程序与 Web 端面向 C 端用户，支持订票、订酒店。",
+          "直销后管、Backoffice 后管及消费卡后管服务于 C 端产品，处理景区景点购票、订酒店、订餐等产品的增删改查。"
+        ],
+        stack: ["Vue 2", "Vue 3 全家桶", "Element Plus", "原生小程序"],
+        links: [{ label: "项目文档", url: "https://docs.qq.com/doc/DQnNGS3JQaGNwTHVi" }]
+      },
+      {
+        title: "IGS 同心金条 C 端小程序", date: "2025.11 — 2025.12", category: "微信小程序", kind: "mini", role: "前端开发工程师",
+        image: "img/icg-index.png", alt: "同心金条小程序页面",
+        description: "从 0 到 1 开发金条电商平台小程序，使用大模型辅助快速开发与交付。",
+        features: [
+          "覆盖用户注册登录、人身核验、商品首页与详情、购物车、确认订单、订单结算、订单列表与详情、个人中心、自提点地图及详情。",
+          "支持商品查看、下单支付、订单 CRUD，维护个人信息、收货地址、自提码及商品分享。",
+          "动态路由权限控制，并基于用户角色自动生成 TabBar。"
+        ],
+        stack: ["微信原生小程序", "TDesign", "Vant", "腾讯云人身核验 E 政通", "微信地图", "微信支付"],
+        links: [
+          { label: "项目文档", url: "https://docs.qq.com/doc/DQnZrWFVzT3pxd1NI" },
+          { label: "页面统计", url: "https://docs.qq.com/sheet/DQkJJcXd5Q2VDVmR1?tab=BB08J2" }
+        ]
+      },
+      {
+        title: "欢太浏览器运营后台", date: "2022.04 — 2024.03", category: "运营平台", kind: "platform", role: "前端开发工程师",
+        image: "img/oBrowser.png", alt: "欢太浏览器运营后台界面",
+        description: "服务海外东南亚各国分子公司的运营团队，动态配置和管理 OPPO、Realme、一加手机内置浏览器的各项业务数据。",
+        features: [
+          "系统包含策略配置、信息流配置、浏览器配置、搜索配置、运营数据分析五大模块。",
+          "参与策略审核流、Excel 批量新增、菜单权限重构及按钮级权限控制。"
+        ],
+        stack: ["JavaScript", "ES6+", "TypeScript", "Vue 2", "Element UI", "Excel 批量导入", "权限控制"],
+        links: [
+          { label: "策略审核流", url: "https://6dzydr.csb.app/browser-portal" },
+          { label: "审核流程图", url: "https://docs.qq.com/flowchart/DQmZveE1rQUZLdHli" },
+          { label: "Excel 批量新增", url: "https://docs.qq.com/markdown/DQmNQZWVlc3l4d1hy" },
+          { label: "菜单与按钮权限", url: "https://docs.qq.com/markdown/DQkhHdGdsZkdoZEtR" }
+        ]
+      },
+      {
+        title: "欢太浏览器 APP · Android Hybrid H5", date: "2022.04 — 2022.08", category: "Hybrid / H5", kind: "h5", role: "前端开发工程师",
+        image: "img/girdPlus.png", alt: "欢太浏览器名站宫格页",
+        description: "欢太浏览器首页名站模块宫格页。用户点击 Grid 图标后进入商业化名站 H5 页面；项目目标是增加名站下发数量、提升广告主投放预期及浏览器商业收入。",
+        features: ["在 Android Hybrid APP 内承载商业名站浏览与跳转体验。"],
+        stack: ["Android Hybrid APP", "H5", "JavaScript"],
+        links: [
+          { label: "项目演示", url: "https://6dzydr.csb.app/gird-plus" },
+          { label: "项目流程图", url: "https://docs.qq.com/flowchart/DQmtZQWtWTnhLZ1pW" },
+          { label: "线上活动页", url: "https://actimg.heytapimg.com/cdo-activity/static/htmls/index-ID-10185.index.html?actId=10185&region=ID&c=0#/home" }
+        ]
+      },
+      {
+        title: "E 人事 · 联通在线", date: "2021.11 — 2022.01", category: "HR SaaS", kind: "platform", role: "前端开发工程师",
+        image: "img/EHR.png", alt: "E人事系统工作台界面",
+        description: "针对联通集团子公司联通在线进行系统重构及私有化部署，解决组织与人员信息不能实时掌握、统计缓慢、业务流程繁琐及 HR 人力投入大的问题，提升管理和人事工作效率。",
+        features: [
+          "相比 SaaS 版本去除三级职位体系，并新增人员及内置流程管理等能力。",
+          "人员详情由任职、个人、奖励、处分、教育、工作、家庭、党政、档案附件九个 Tab 组成；任职、个人、教育、家庭四个 Tab 可编辑，涉及约一百多个字段。",
+          "任一可编辑 Tab 进入编辑状态后，其余可编辑 Tab 同步开放；任一 Tab 暂存时，将四个 Tab 的全量数据一并提交落库。",
+          "通过公共与业务组件的数据结构及方法处理，提取四个 Tab 数据后 await 同步调用接口，并异步刷新各 Tab。"
+        ],
+        stack: ["Vue 2", "复杂表单", "公共组件", "私有化部署"],
+        links: [{ label: "线上地址", url: "http://ehrcuc-unicom.test-caagw.yunassess.com" }]
+      },
+      {
+        title: "腾讯 HR 助手 · E 人事", date: "2020.06 — 2022.03", category: "HR SaaS", kind: "platform", role: "前端开发工程师",
+        image: "img/cl-demo2.png", alt: "人事管理系统界面示意图",
+        description: "面向 PC 与移动端的 HR 核心人事解决方案，支持员工入转调离与全生命周期在线管理、自定义数字化管理流程，并打通微信和企业微信审批流及双向数据同步。",
+        features: [
+          "覆盖员工入职、转正、调动、离职和员工信息全流程管理。",
+          "围绕动态表单编辑器与业务流程，协助 HR 全局掌握人事信息、提升工作效能。"
+        ],
+        stack: ["JavaScript", "Vue 2", "Element UI", "Vant UI", "微信小程序", "动态表单"],
+        links: [
+          { label: "项目文档", url: "https://docs.qq.com/doc/DQkhtaWZWRnNPeFhu" },
+          { label: "项目演示", url: "https://6dzydr.csb.app/ehr" },
+          { label: "动态表单编辑器文章", url: "https://juejin.cn/post/7121646787727163400" },
+          { label: "国内版", url: "http://ehrnew-ehrdev.test-caagw.yunassess.com" },
+          { label: "海外版", url: "http://ehrnew-ehrdev.test-caagw.yunasses.com/en-US" }
+        ]
+      },
+      {
+        title: "LPS · 页面可视化编辑器", date: "2020.03 — 2020.06", category: "低代码平台", kind: "platform", role: "前端开发工程师",
+        image: "img/LPS-LowCode.png", alt: "LPS低代码页面编辑器",
+        description: "内嵌于数字化营销平台、供 SEM 运营部门使用的低代码页面搭建框架。将日常活动页业务模块抽象成素材，由运营人员自助拖拽组合并定义细节样式。",
+        features: ["独立负责系统开发，与组长和 Java 同事沟通需求、约定接口规范及数据结构，并完成业务模块数据交互。"],
+        stack: ["JavaScript", "Vue 2", "Element UI", "低代码"],
+        links: [
+          { label: "项目演示", url: "https://6dzydr.csb.app/lps" },
+          { label: "数字化营销平台", url: "https://dmpaio.acadsoc.com.cn" },
+          { label: "线上活动页", url: "https://www.acadsoc.com.cn/dt/shaoer/sp/childrenTG-C1.htm" }
+        ]
+      },
+      {
+        title: "华美优胜新官网 · Vue / Nuxt SSR", date: "2019.06 — 2019.10", category: "Web 应用", kind: "web", role: "前端开发工程师",
+        image: "img/HMYS.png", alt: "华美优胜海外房产网站",
+        description: "公司官网及海外资产配置服务门户，展示多个国家的房源列表与详情、移民留学、海外理财、资讯视频等业务。核心业务覆盖美国、泰国、日本、土耳其、西班牙房产、希腊购房移民、美国投资移民、美元基金、美国保险与信托。",
+        features: [
+          "页面包括首页、城市详情、房源列表与详情、移民留学、海外理财、资讯视频、帮我找房及房源对比；全局处理多国货币与人民币汇率换算。",
+          "项目从 jQuery 版本开始，后以 Vue 重构；为保持 SEO 收录再使用 Nuxt SSR 重构。独立完成页面设计与从 0 到 1 开发。",
+          "Pages 目录共 46 个 Vue 组件、Components 目录共 53 个 Vue 组件、Router 配置 50 多个页面；使用 Node PM2 部署到阿里云 ECS。",
+          "房源对比使用全局状态控制：列表和详情可添加房源，对比入口固定在右下角并可展开跳转。",
+          "货币换算联动获取当日各国汇率，换算成人民币并进行千位分隔，供业务组件调用。"
+        ],
+        stack: ["jQuery", "Vue 全家桶", "Nuxt SSR", "Ant Design Vue", "Mapbox GL", "ECharts", "Node PM2", "阿里云 ECS"],
+        links: [
+          { label: "Nuxt 重构文章", url: "https://juejin.cn/post/7015534901403336711" },
+          { label: "官网", url: "https://www.hminvestment.com" }
+        ]
+      },
+      {
+        title: "华美优胜微信小程序", date: "2019.04 — 2019.05", category: "微信小程序", kind: "mini", role: "前端开发工程师",
+        image: "img/HMYS-Wechat.jpg", alt: "华美优胜微信小程序",
+        description: "与华美优胜新官网内容一致、由统一后台维护的微信小程序客户端；独立完成页面布局与从 0 到 1 开发并上线。",
+        features: [
+          "包含首页、美国 / 日本 / 欧洲 / 泰国城市与房源列表、房源详情、美洽客服、登录、个人中心、资讯列表与详情、海外移民留学等页面。",
+          "共 19 个 Pages 文件夹、21 个页面；使用 Vant Weapp、iView Weapp 自定义组件，同年上线后可在微信小程序搜索“华美优胜海外房产”。",
+          "通过 Facebook runtime.js 兼容 async / await，构造全局登录及权限控制；基于 Promise 封装 wx.request 的 Service.js；基于美洽 SDK 实现在线客服。"
+        ],
+        stack: ["原生小程序", "Vant Weapp", "iView Weapp", "runtime.js", "Promise", "美洽 SDK"],
+        links: [{ label: "小程序开发问题记录", url: "https://juejin.cn/post/7015913664041451527" }]
+      },
+      {
+        title: "优房数据小程序 · Webview 图表 H5", date: "2019.01 — 2019.02", category: "Hybrid / H5", kind: "h5", role: "前端开发工程师",
+        image: "img/cl-demo3.png", alt: "优房数据图表页面示意图",
+        description: "服务于优房数据小程序房源详情页的数据可视化图表，使用小程序 Webview API 实现混合开发；独立完成页面布局与从 0 到 1 开发。",
+        features: [
+          "Pages 目录共 114 个 Vue 业务组件，包含柱状图、时间轴折线图、大数据量面积折线图、饼图。",
+          "详情页图表模块涵盖学校（小初高信息）、本区域数据图表、区域数据概况、租金、房价、贷款、市场、地区概况与投资分析。"
+        ],
+        stack: ["Vue 全家桶", "Vant UI", "ECharts", "小程序 Webview"],
+        links: [{ label: "线上图表页", url: "https://wechat.mf-data.com/MarketSituation?houseId=dd4644a2b51009782d328bb2738cc82b&zip=10002" }]
+      },
+      {
+        title: "优房数据微信小程序", date: "2018.12 — 2019.02", category: "微信小程序", kind: "mini", role: "前端开发工程师",
+        image: "img/icg-account.png", alt: "优房数据小程序个人中心界面",
+        description: "优房数据小程序端，为用户展示全美十大热门城市及其他城市的房源详细信息；参考行业产品，独立完成页面布局与从 0 到 1 开发。",
+        features: [
+          "包含首页、房源搜索、房源列表与详情、新闻资讯列表与详情、登录、个人中心及房源收藏。",
+          "共 20 个 Pages 文件夹、10 个页面；通过 usingComponents 使用 Vant Weapp 与 iView Weapp 通用组件。",
+          "封装 Search 公共搜索房源页；房源详情中大量图表采用 Webview 方案。"
+        ],
+        stack: ["原生小程序", "Vant Weapp", "iView Weapp", "usingComponents", "Webview"],
+        links: [
+          { label: "小程序开发问题记录", url: "https://juejin.cn/post/7015913664041451527#heading-12" },
+          { label: "房源详情 Webview 图表示例", url: "https://wechat.mf-data.com/MarketSituation?houseId=dd4644a2b51009782d328bb2738cc82b&zip=10002" }
+        ]
+      },
+      {
+        title: "优房数据 B 端 CRM 系统", date: "2018.04 — 2019.04", category: "Web 应用", kind: "web", role: "前端开发工程师",
+        image: "img/YFSJ-B.png", alt: "优房数据B端CRM系统",
+        description: "面向海内外投资人的 B 端产品，提供与美国同步的第三方房产数据；分析不同区域房源并生成专业报告，预测房价与租金、精准推送房源及投资人，辅助投资决策。",
+        features: [
+          "参考行业产品，独立完成页面布局设计与从 0 到 1 开发。",
+          "项目包含 CRM 客户业务、房源区域分析、租售预测及数据报告。"
+        ],
+        stack: [],
+        links: [
+          { label: "项目复盘", url: "https://juejin.cn/post/7134925737630367752/" },
+          { label: "线上地址", url: "http://beta-business.mf-data.com" }
+        ]
+      },
+      {
+        title: "优房数据 C 端房源数据平台", date: "2017.04 — 2018.08", category: "Web 应用", kind: "web", role: "前端开发工程师",
+        image: "img/YFSJ-C.jpg", alt: "优房数据C端房产平台",
+        description: "集海外房产信息、数据采集、分析、营销及服务于一体的平台，为国际买家和海外经纪人提供实时房源数据，并为投资服务机构提供客户画像、企业数据、服务接口及标准化房源报告。",
+        features: [
+          "面向国际高净值客户和机构，提供海外投资所需的专业数据与数据衍生服务。",
+          "独立完成页面布局设计与从 0 到 1 开发；集成 Ping++ 聚合支付，通过前端轮询同步支付状态。"
+        ],
+        stack: [],
+        links: [
+          { label: "项目复盘", url: "https://juejin.cn/post/7134935158511108132/" },
+          { label: "线上地址", url: "http://beta-client.mf-data.com" }
+        ]
+      },
+      {
+        title: "优房数据免 / 付费房产报告", date: "2017.04 — 2018.11", category: "数据报告", kind: "web", role: "前端开发工程师",
+        image: "img/YFSJ-C-Report.png", alt: "优房数据房产分析报告",
+        description: "赋能 B、C 端增值业务的重要产品。用户购买付费报告额度后，可生成当前房源的完整付费报告；免费报告不限生成次数但数据较精简。报告为 PDF 格式，可下载或分享给高净值客户。项目页面与功能由本人独立完成。",
+        features: [
+          "报告由图片、文字、图表构成，支持中英文双语切换。",
+          "内容包括房源图片、基本信息、房源特征、学校（小初高信息）、本区域数据图表、区域概况、租金与房价、贷款、市场、地区及地图学区信息。"
+        ],
+        stack: ["Java 前后耦合", "jQuery", "ECharts", "accounting.js", "Ping++"],
+        links: [{ label: "项目说明", url: "https://docs.qq.com/markdown/DQnNNVHhGSmRMWEtX" }]
       }
+    ];
+
+    const filterOptions = [
+      { label: "全部", kind: "all" },
+      { label: "小程序", kind: "mini" },
+      { label: "Web", kind: "web" },
+      { label: "H5", kind: "h5" },
+      { label: "平台", kind: "platform" }
+    ];
+    const grid = document.getElementById("projectsGrid");
+    const filters = document.getElementById("filters");
+    const search = document.getElementById("projectSearch");
+    const emptyState = document.getElementById("emptyState");
+    const total = document.getElementById("projectCount");
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: .12, rootMargin: "0px 0px -25px 0px" });
+    document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+    projects.forEach((project, index) => {
+      const card = document.createElement("article");
+      card.className = `project reveal${index === 0 ? " featured" : ""}`;
+      card.dataset.kind = project.kind;
+      card.dataset.search = `${project.title} ${project.category} ${project.description} ${project.features.join(" ")} ${project.stack.join(" ")} ${project.links.map((link) => link.label).join(" ")}`.toLocaleLowerCase("zh-CN");
+
+      const thumb = document.createElement("div");
+      thumb.className = "project-thumb";
+      const image = document.createElement("img");
+      image.src = project.image;
+      image.alt = project.alt;
+      image.loading = "lazy";
+      image.decoding = "async";
+      const previewTrigger = document.createElement("button");
+      previewTrigger.type = "button";
+      previewTrigger.className = "preview-trigger";
+      previewTrigger.setAttribute("aria-label", `全屏预览图片：${project.title}`);
+      previewTrigger.append(image);
+      const number = document.createElement("span");
+      number.className = "thumb-index";
+      number.textContent = String(index + 1).padStart(2, "0");
+      const year = document.createElement("span");
+      year.className = "thumb-year";
+      year.textContent = project.date;
+      thumb.append(previewTrigger, number, year);
+      if (project.images?.length > 1) {
+        thumb.classList.add("project-carousel");
+        const position = document.createElement("span");
+        position.className = "carousel-position";
+        position.setAttribute("aria-live", "off");
+        const dots = document.createElement("div");
+        dots.className = "carousel-dots";
+        const indicators = project.images.map((_, slideIndex) => {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "carousel-dot";
+          dot.setAttribute("aria-label", `显示第 ${slideIndex + 1} 张长隆项目图片`);
+          dot.setAttribute("aria-pressed", String(slideIndex === 0));
+          dot.addEventListener("click", () => showSlide(slideIndex));
+          dots.append(dot);
+          return dot;
+        });
+        const makeArrow = (direction, label, path) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = `carousel-control ${direction}`;
+          button.setAttribute("aria-label", label);
+          button.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">${path}</svg>`;
+          button.addEventListener("click", () => showSlide(currentSlide + (direction === "next" ? 1 : -1)));
+          return button;
+        };
+        let currentSlide = 0;
+        let carouselTimer;
+        const showSlide = (slideIndex) => {
+          currentSlide = (slideIndex + project.images.length) % project.images.length;
+          image.classList.add("carousel-changing");
+          image.src = project.images[currentSlide];
+          image.alt = `${project.title}项目图片 ${currentSlide + 1}`;
+          position.textContent = `${String(currentSlide + 1).padStart(2, "0")} / ${String(project.images.length).padStart(2, "0")}`;
+          indicators.forEach((dot, index) => dot.setAttribute("aria-pressed", String(index === currentSlide)));
+          window.setTimeout(() => image.classList.remove("carousel-changing"), 180);
+        };
+        const scheduleCarousel = () => {
+          window.clearInterval(carouselTimer);
+          const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+          if (document.hidden || thumb.matches(":hover") || thumb.contains(document.activeElement) || reducedMotion) return;
+          carouselTimer = window.setInterval(() => showSlide(currentSlide + 1), 4200);
+        };
+        position.textContent = `01 / ${String(project.images.length).padStart(2, "0")}`;
+        thumb.append(
+          makeArrow("prev", "上一张长隆项目图片", "<path d=\"m15 18-6-6 6-6\"/>"),
+          makeArrow("next", "下一张长隆项目图片", "<path d=\"m9 18 6-6-6-6\"/>"),
+          dots,
+          position
+        );
+        thumb.addEventListener("mouseenter", scheduleCarousel);
+        thumb.addEventListener("mouseleave", scheduleCarousel);
+        thumb.addEventListener("focusin", scheduleCarousel);
+        thumb.addEventListener("focusout", scheduleCarousel);
+        document.addEventListener("visibilitychange", scheduleCarousel);
+        scheduleCarousel();
+      }
+
+      const info = document.createElement("div");
+      info.className = "project-info";
+      const meta = document.createElement("div");
+      meta.className = "project-meta";
+      const kind = document.createElement("span");
+      kind.className = "project-kind";
+      kind.textContent = project.category;
+      const role = document.createElement("span");
+      role.className = "project-role";
+      role.textContent = project.role;
+      meta.append(kind, role);
+      const title = document.createElement("h3");
+      title.textContent = project.title;
+      const description = document.createElement("p");
+      description.className = "project-description";
+      description.textContent = project.description;
+      const featureGroup = document.createElement("div");
+      featureGroup.className = "project-features";
+      const featureHeading = document.createElement("div");
+      featureHeading.className = "project-subhead";
+      featureHeading.textContent = "项目功能与技术实践";
+      const featureList = document.createElement("ul");
+      project.features.forEach((text) => {
+        const item = document.createElement("li");
+        item.textContent = text;
+        featureList.append(item);
+      });
+      featureGroup.append(featureHeading, featureList);
+      const resources = document.createElement("div");
+      resources.className = "project-resources";
+      project.links.forEach((resource) => {
+        const link = document.createElement("a");
+        link.href = resource.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = `${resource.label} ↗`;
+        resources.append(link);
+      });
+      const foot = document.createElement("div");
+      foot.className = "project-foot";
+      const stack = document.createElement("div");
+      stack.className = "project-stack";
+      project.stack.forEach((label) => {
+        const tag = document.createElement("span");
+        tag.textContent = label;
+        stack.append(tag);
+      });
+      const detail = document.createElement("button");
+      detail.type = "button";
+      detail.className = "project-detail";
+      detail.dataset.project = String(index);
+      detail.innerHTML = '项目详情 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg>';
+      detail.setAttribute("aria-label", `查看项目详情：${project.title}`);
+      foot.append(stack, detail);
+      info.append(meta, title, description, featureGroup, resources, foot);
+      card.append(thumb, info);
+      grid.append(card);
+      revealObserver.observe(card);
+    });
+
+    filterOptions.forEach((option, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `filter${index === 0 ? " active" : ""}`;
+      button.dataset.filter = option.kind;
+      button.textContent = option.label;
+      filters.append(button);
+    });
+
+    let activeFilter = "all";
+    function updateProjects() {
+      const query = search.value.trim().toLocaleLowerCase("zh-CN");
+      let shown = 0;
+      grid.querySelectorAll(".project").forEach((card) => {
+        const kindMatches = activeFilter === "all" || card.dataset.kind === activeFilter;
+        const searchMatches = !query || card.dataset.search.includes(query);
+        const visible = kindMatches && searchMatches;
+        card.hidden = !visible;
+        if (visible) shown++;
+      });
+      emptyState.classList.toggle("show", shown === 0);
+      total.textContent = `显示 ${shown} / ${projects.length} 个项目`;
     }
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
-document.addEventListener('visibilitychange', () => { cState.forEach((_, i) => { if (document.hidden) stopAuto(i); else scheduleAuto(i); }); });
-</script>
+    filters.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-filter]");
+      if (!button) return;
+      activeFilter = button.dataset.filter;
+      filters.querySelector(".filter.active")?.classList.remove("active");
+      button.classList.add("active");
+      updateProjects();
+    });
+    search.addEventListener("input", updateProjects);
+    updateProjects();
+
+    const dialog = document.getElementById("projectDialog");
+    const dialogImage = document.getElementById("dialogImage");
+    const dialogKind = document.getElementById("dialogKind");
+    const dialogTitle = document.getElementById("dialogTitle");
+    const dialogMeta = document.getElementById("dialogMeta");
+    const dialogDescription = document.getElementById("dialogDescription");
+    const dialogFeatures = document.getElementById("dialogFeatures");
+    const dialogTags = document.getElementById("dialogTags");
+    const dialogResources = document.getElementById("dialogResources");
+    const imagePreview = document.getElementById("imagePreview");
+    const imagePreviewImage = document.getElementById("imagePreviewImage");
+    const imagePreviewStage = document.getElementById("imagePreviewStage");
+    grid.addEventListener("click", (event) => {
+      const previewTrigger = event.target.closest(".preview-trigger");
+      if (previewTrigger) {
+        const image = previewTrigger.querySelector("img");
+        imagePreviewImage.src = image.currentSrc || image.src;
+        imagePreviewImage.alt = image.alt;
+        imagePreview.showModal();
+        return;
+      }
+      const button = event.target.closest("[data-project]");
+      if (!button) return;
+      const project = projects[Number(button.dataset.project)];
+      if (!project) return;
+      dialogImage.src = project.image;
+      dialogImage.alt = project.alt;
+      dialogKind.textContent = project.category;
+      dialogTitle.textContent = project.title;
+      dialogMeta.textContent = `${project.date} · ${project.role}`;
+      dialogDescription.textContent = project.description;
+      dialogFeatures.replaceChildren();
+      project.features.forEach((text) => {
+        const item = document.createElement("li");
+        item.textContent = text;
+        dialogFeatures.append(item);
+      });
+      dialogTags.replaceChildren();
+      project.stack.forEach((label) => {
+        const tag = document.createElement("span");
+        tag.textContent = label;
+        dialogTags.append(tag);
+      });
+      dialogResources.replaceChildren();
+      project.links.forEach((resource) => {
+        const link = document.createElement("a");
+        link.href = resource.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = `${resource.label} ↗`;
+        dialogResources.append(link);
+      });
+      dialog.showModal();
+    });
+    document.getElementById("imagePreviewClose").addEventListener("click", () => imagePreview.close());
+    imagePreview.addEventListener("click", (event) => {
+      if (event.target === imagePreview || event.target === imagePreviewStage) imagePreview.close();
+    });
+    document.getElementById("modalClose").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    const progress = document.getElementById("progress");
+    const header = document.querySelector(".mobile-header");
+    const backTop = document.getElementById("backTop");
+    function onScroll() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = `${max > 0 ? window.scrollY / max * 100 : 0}%`;
+      header.classList.toggle("scrolled", window.scrollY > 8);
+      backTop.classList.toggle("show", window.scrollY > 500);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        document.querySelectorAll(".rail-nav a").forEach((link) => {
+          link.classList.toggle("active", link.hash === `#${entry.target.id}`);
+        });
+      });
+    }, { rootMargin: "-32% 0px -58% 0px" });
+    document.querySelectorAll("main section[id]").forEach((section) => sectionObserver.observe(section));
+
+    const menuButton = document.getElementById("mobileMenuButton");
+    const mobileNav = document.getElementById("mobileNav");
+    menuButton.addEventListener("click", () => {
+      const open = mobileNav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", open ? "收起导航" : "展开导航");
+    });
+    mobileNav.addEventListener("click", (event) => {
+      if (!event.target.closest("a")) return;
+      mobileNav.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "展开导航");
+    });
+    backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
